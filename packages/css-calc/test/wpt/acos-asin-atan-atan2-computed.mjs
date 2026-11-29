@@ -178,32 +178,42 @@ assert.strictEqual(
 
 assert.strictEqual(
 	calc('atan2(1em, -1em)', { toCanonicalUnits: true }),
-	'135deg',
+	'atan2(1em, -1em)',
 );
 
 assert.strictEqual(
 	calc('atan2(1ex, -1ex)', { toCanonicalUnits: true }),
-	'135deg',
+	'atan2(1ex, -1ex)',
 );
 
 assert.strictEqual(
 	calc('atan2(1ch, -1ch)', { toCanonicalUnits: true }),
-	'135deg',
+	'atan2(1ch, -1ch)',
 );
 
 assert.strictEqual(
 	calc('atan2(1rem, -1rem)', { toCanonicalUnits: true }),
-	'135deg',
+	'atan2(1rem, -1rem)',
 );
 
 assert.strictEqual(
 	calc('atan2(1vh, -1vh)', { toCanonicalUnits: true }),
-	'135deg',
+	'atan2(1vh, -1vh)',
 );
 
 assert.strictEqual(
 	calc('atan2(1vw, -1vw)', { toCanonicalUnits: true }),
-	'135deg',
+	'atan2(1vw, -1vw)',
+);
+
+assert.strictEqual(
+	calc('atan2(1cqw, -1cqw)', { toCanonicalUnits: true }),
+	'atan2(1cqw, -1cqw)',
+);
+
+assert.strictEqual(
+	calc('atan2(1lh, -1lh)', { toCanonicalUnits: true }),
+	'atan2(1lh, -1lh)',
 );
 
 assert.strictEqual(

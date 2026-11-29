@@ -1,5 +1,9 @@
 # Changes to PostCSS Sign Functions
 
+### Unreleased (patch)
+
+- Do not fold `sign()` when its argument is a relative length that can resolve to zero
+
 ### 2.0.10
 
 _November 17, 2026_

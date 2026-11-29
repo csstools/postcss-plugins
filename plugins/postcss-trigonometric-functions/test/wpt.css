@@ -29,12 +29,14 @@
 	order: atan2(1in, -1in); /* Should be 135deg */
 	order: atan2(1pc, -1pc); /* Should be 135deg */
 	order: atan2(1pt, -1pt); /* Should be 135deg */
-	order: atan2(1em, -1em); /* Should be 135deg */
-	order: atan2(1ex, -1ex); /* Should be 135deg */
-	order: atan2(1ch, -1ch); /* Should be 135deg */
-	order: atan2(1rem, -1rem); /* Should be 135deg */
-	order: atan2(1vh, -1vh); /* Should be 135deg */
-	order: atan2(1vw, -1vw); /* Should be 135deg */
+	order: atan2(1em, -1em); /* 135deg when the relative length is non-zero */
+	order: atan2(1ex, -1ex); /* 135deg when the relative length is non-zero */
+	order: atan2(1ch, -1ch); /* 135deg when the relative length is non-zero */
+	order: atan2(1cqw, -1cqw); /* 135deg when the relative length is non-zero */
+	order: atan2(1lh, -1lh); /* 135deg when the relative length is non-zero */
+	order: atan2(1rem, -1rem); /* 135deg when the relative length is non-zero */
+	order: atan2(1vh, -1vh); /* 135deg when the relative length is non-zero */
+	order: atan2(1vw, -1vw); /* 135deg when the relative length is non-zero */
 	order: atan2(1deg, -1deg); /* Should be 135deg */
 	order: atan2(1grad, -1grad); /* Should be 135deg */
 	order: atan2(1turn, -1turn); /* Should be 135deg */

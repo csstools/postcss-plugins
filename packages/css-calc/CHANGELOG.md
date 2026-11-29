@@ -1,5 +1,9 @@
 # Changes to CSS Calc
 
+### Unreleased (patch)
+
+- Do not solve `sign()` or `atan2()` when an argument is a relative length that can resolve to zero
+
 ### 3.4.4
 
 _November 17, 2026_

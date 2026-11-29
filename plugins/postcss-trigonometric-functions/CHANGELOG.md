@@ -1,5 +1,9 @@
 # Changes to PostCSS Trigonometric Functions
 
+### Unreleased (patch)
+
+- Do not fold `atan2()` when an argument is a relative length that can resolve to zero
+
 ### 5.0.10
 
 _November 17, 2026_

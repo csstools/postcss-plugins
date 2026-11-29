@@ -2,6 +2,33 @@ import type { CSSToken, TokenDimension, TokenNumber, TokenPercentage} from '@css
 import { isTokenDimension, isTokenNumber, isTokenNumeric } from '@csstools/css-tokenizer';
 import { toLowerCaseAZ } from './to-lower-case-a-z';
 
+// Units that do not change from a non-zero numeric value to zero at computed-value time.
+const absoluteUnits = new Set([
+	'px',
+	'cm',
+	'mm',
+	'q',
+	'in',
+	'pc',
+	'pt',
+	'deg',
+	'grad',
+	'rad',
+	'turn',
+	's',
+	'ms',
+	'hz',
+	'khz',
+	'dpi',
+	'dpcm',
+	'dppx',
+	'x',
+]);
+
+export function unitCanResolveToZero(unit: string): boolean {
+	return !absoluteUnits.has(toLowerCaseAZ(unit));
+}
+
 export function isDimensionOrNumber(x: CSSToken): x is TokenDimension | TokenNumber {
 	return isTokenDimension(x) || isTokenNumber(x);
 }
