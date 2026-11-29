@@ -29,12 +29,14 @@
 	order: calc(135deg); /* Should be 135deg */
 	order: calc(135deg); /* Should be 135deg */
 	order: calc(135deg); /* Should be 135deg */
-	order: calc(135deg); /* Should be 135deg */
-	order: calc(135deg); /* Should be 135deg */
-	order: calc(135deg); /* Should be 135deg */
-	order: calc(135deg); /* Should be 135deg */
-	order: calc(135deg); /* Should be 135deg */
-	order: calc(135deg); /* Should be 135deg */
+	order: atan2(1em, -1em); /* 135deg when the relative length is non-zero */
+	order: atan2(1ex, -1ex); /* 135deg when the relative length is non-zero */
+	order: atan2(1ch, -1ch); /* 135deg when the relative length is non-zero */
+	order: atan2(1cqw, -1cqw); /* 135deg when the relative length is non-zero */
+	order: atan2(1lh, -1lh); /* 135deg when the relative length is non-zero */
+	order: atan2(1rem, -1rem); /* 135deg when the relative length is non-zero */
+	order: atan2(1vh, -1vh); /* 135deg when the relative length is non-zero */
+	order: atan2(1vw, -1vw); /* 135deg when the relative length is non-zero */
 	order: calc(135deg); /* Should be 135deg */
 	order: calc(135deg); /* Should be 135deg */
 	order: calc(135deg); /* Should be 135deg */

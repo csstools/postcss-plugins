@@ -22,6 +22,22 @@
 	z-index: calc(-0);
 }
 
+.sign-relative-em {
+	z-index: sign(1em);
+}
+
+.sign-relative-em-expression {
+	z-index: sign(1em - 2em);
+}
+
+.sign-relative-lh {
+	z-index: sign(1lh);
+}
+
+.sign-relative-cqw {
+	z-index: sign(1cqw);
+}
+
 .abs-a {
 	z-index: max((10%), -1 * (10%));
 }

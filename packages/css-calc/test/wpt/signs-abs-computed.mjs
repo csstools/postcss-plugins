@@ -123,42 +123,42 @@ assert.strictEqual(
 
 assert.strictEqual(
 	calc('sign(1em)'),
-	'1',
+	'sign(1em)',
 );
 
 assert.strictEqual(
 	calc('sign(1ex)'),
-	'1',
+	'sign(1ex)',
 );
 
 assert.strictEqual(
 	calc('sign(1ch)'),
-	'1',
+	'sign(1ch)',
 );
 
 assert.strictEqual(
 	calc('sign(1rem)'),
-	'1',
+	'sign(1rem)',
 );
 
 assert.strictEqual(
 	calc('sign(1vh)'),
-	'1',
+	'sign(1vh)',
 );
 
 assert.strictEqual(
 	calc('sign(1vw)'),
-	'1',
+	'sign(1vw)',
 );
 
 assert.strictEqual(
 	calc('sign(1vmin)'),
-	'1',
+	'sign(1vmin)',
 );
 
 assert.strictEqual(
 	calc('sign(1vmax)'),
-	'1',
+	'sign(1vmax)',
 );
 
 assert.strictEqual(
@@ -198,42 +198,42 @@ assert.strictEqual(
 
 assert.strictEqual(
 	calc('sign(-1em)'),
-	'-1',
+	'sign(-1em)',
 );
 
 assert.strictEqual(
 	calc('sign(-1ex)'),
-	'-1',
+	'sign(-1ex)',
 );
 
 assert.strictEqual(
 	calc('sign(-1ch)'),
-	'-1',
+	'sign(-1ch)',
 );
 
 assert.strictEqual(
 	calc('sign(-1rem)'),
-	'-1',
+	'sign(-1rem)',
 );
 
 assert.strictEqual(
 	calc('sign(-1vh)'),
-	'-1',
+	'sign(-1vh)',
 );
 
 assert.strictEqual(
 	calc('sign(-1vw)'),
-	'-1',
+	'sign(-1vw)',
 );
 
 assert.strictEqual(
 	calc('sign(-1vmin)'),
-	'-1',
+	'sign(-1vmin)',
 );
 
 assert.strictEqual(
 	calc('sign(-1vmax)'),
-	'-1',
+	'sign(-1vmax)',
 );
 
 assert.strictEqual(
