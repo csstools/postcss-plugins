@@ -30,15 +30,15 @@
 		"@rollup/plugin-terser": "^1.0.0",
 		"@rollup/plugin-typescript": "^12.3.0",
 		"@stryker-mutator/core": "^10.0.0",
-		"@stylistic/eslint-plugin": "^5.8.0",
+		"@stylistic/eslint-plugin": "^6.0.1",
 		"@types/node": "^26.6.6",
 		"eslint": "^10.14.0",
 		"globals": "^17.14.0",
-		"knip": "^6.44.2",
-		"rollup": "^4.68.2",
+		"knip": "^6.48.0",
+		"rollup": "^4.68.8",
 		"tslib": "^2.9.1",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.72.1"
+		"typescript-eslint": "^8.73.0"
 	},
 	"scripts": {
 		"everything": "npm run lint && npm run knip && npm run build && npm run docs && npm run test",
