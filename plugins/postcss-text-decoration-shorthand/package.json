@@ -49,7 +49,7 @@
 	},
 	"devDependencies": {
 		"@csstools/postcss-tape": "*",
-		"autoprefixer": "^10.6.2"
+		"autoprefixer": "^10.7.0"
 	},
 	"scripts": {
 		"build": "rollup -c ../../rollup/default.mjs",
