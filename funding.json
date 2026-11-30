@@ -1,0 +1,82 @@
+{
+	"$schema": "https://fundingjson.org/schema/v1.1.0.json",
+	"version": "v1.1.0",
+	"entity": {
+		"type": "group",
+		"role": "owner",
+		"name": "CSS Tools",
+		"email": "romainmenke@gmail.com",
+		"description": "CSS Tools builds tooling for modern CSS. We publish and maintain CSS tokenizers and parsers, PostCSS plugins that implement CSS specifications, PostCSS Preset Env, Stylelint plugins, and command line tools. All work is released under the MIT No Attribution license and is used across the JavaScript ecosystem by web frameworks, component libraries, design systems, and build tools.",
+		"webpageUrl": {
+			"url": "https://github.com/csstools"
+		}
+	},
+	"projects": [
+		{
+			"guid": "postcss-plugins",
+			"name": "PostCSS Plugins",
+			"description": "PostCSS Plugins is a monorepo of packages that bring modern CSS to browsers and build tools. It contains CSS tokenizers and parsers, a CSS value and color parser, media query and cascade layer parsers, dozens of PostCSS plugins that transform specification syntax for older browsers, PostCSS Preset Env, Stylelint plugins, and command line tools. The packages are published to npm both under the @csstools scope and as standalone packages. Maintenance covers tracking CSS specifications, security fixes, dependency updates, issue triage, releases, and documentation.",
+			"webpageUrl": {
+				"url": "https://github.com/csstools/postcss-plugins"
+			},
+			"repositoryUrl": {
+				"url": "https://github.com/csstools/postcss-plugins"
+			},
+			"licenses": [
+				"spdx:MIT-0"
+			],
+			"tags": [
+				"css",
+				"postcss",
+				"css-parser",
+				"developer-tools",
+				"web-development",
+				"programming"
+			]
+		}
+	],
+	"funding": {
+		"channels": [
+			{
+				"guid": "github-sponsors",
+				"type": "payment-provider",
+				"address": "https://github.com/sponsors/csstools",
+				"description": "One-time and recurring sponsorships processed by GitHub."
+			},
+			{
+				"guid": "open-collective",
+				"type": "payment-provider",
+				"address": "https://opencollective.com/csstools",
+				"description": "One-time and recurring contributions processed by Open Collective."
+			}
+		],
+		"plans": [
+			{
+				"guid": "annual-maintenance",
+				"status": "active",
+				"name": "Annual maintenance support",
+				"description": "One year of funded maintenance for the PostCSS Plugins family: specification tracking, security fixes, dependency updates, issue triage, releases, and documentation.",
+				"amount": 25000,
+				"currency": "USD",
+				"frequency": "yearly",
+				"channels": [
+					"github-sponsors",
+					"open-collective"
+				]
+			},
+			{
+				"guid": "general-support",
+				"status": "active",
+				"name": "General support",
+				"description": "Any amount for ongoing maintenance and issue triage.",
+				"amount": 0,
+				"currency": "USD",
+				"frequency": "one-time",
+				"channels": [
+					"github-sponsors",
+					"open-collective"
+				]
+			}
+		]
+	}
+}
