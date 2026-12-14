@@ -48,8 +48,8 @@
 	},
 	"devDependencies": {
 		"@csstools/postcss-tape": "*",
-		"@playwright/browser-chromium": "^1.65.1",
-		"@playwright/browser-webkit": "^1.65.1",
+		"@playwright/browser-chromium": "^1.65.2",
+		"@playwright/browser-webkit": "^1.65.2",
 		"playwright-core": "^1.65.0"
 	},
 	"scripts": {
