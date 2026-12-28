@@ -201,7 +201,7 @@ const node = (name) => ({ name });
 
 	list.length = 0;
 	list.push(c, b, a);
-	assert.strictEqual(next(list, c, 2), 0);
+	assert.strictEqual(next(list, c, 2), -1);
 }
 
 {
@@ -388,4 +388,25 @@ const node = (name) => ({ name });
 
 	assert.strictEqual(called, false);
 	assert.strictEqual(result, undefined);
+}
+
+{
+	const list = Array.from({ length: 1001 }, () => ({}));
+	const next = walkerIndexGenerator(list);
+	const original = list[999];
+	list[999] = {};
+
+	assert.strictEqual(next(list, original, 999), 1000);
+}
+
+{
+	const list = Array.from({ length: 1002 }, () => ({}));
+	const next = walkerIndexGenerator(list);
+	const original = list[1000];
+	list[1000] = {};
+
+	assert.throws(
+		() => next(list, original, 1000),
+		/Maximum number of component values in a list \(1000\) exceeded/,
+	);
 }
