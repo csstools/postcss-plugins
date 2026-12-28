@@ -12,10 +12,10 @@ const supportedFeatureNames = new Set([
 	'device-height',
 	'device-width',
 	'height',
-	'horizontal-viewport-segments',
+	// 'horizontal-viewport-segments', // no support for min-/max- in browsers
 	'monochrome',
 	'resolution',
-	'vertical-viewport-segments',
+	// 'vertical-viewport-segments', // no support for min-/max- in browsers
 	'width',
 ]);
 

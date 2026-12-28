@@ -8,7 +8,7 @@
 
 @media screen and (min-width: 6.001in) and (max-width: 8.999in) {}
 
-@media screen and (min-width: 1px) and (max-width: 500.579px) {}
+@media screen and (min-width: 0.02px) and (max-width: 500.579px) {}
 
 @media screen and (width) and (min-width: 0.081px) and (max-width: 0.679px) {}
 
@@ -23,6 +23,6 @@
 
 @media screen and (min-height: 6.001in) and (max-height: 8.999in) {}
 
-@media screen and (min-height: 1px) and (max-height: 500.579px) {}
+@media screen and (min-height: 0.02px) and (max-height: 500.579px) {}
 
 @media screen and (height) and (min-height: 0.081px) and (max-height: 0.679px) {}

@@ -147,3 +147,26 @@
 @media (min-color: max(2, 3)) and (max-color: 0) {}
 
 @media (min-color: max(2, 3)) and (max-color: sin(90deg)) {}
+
+/* unit-less results */
+@media (width > calc(0)) {}
+
+@media (width > calc(10)) {}
+
+@media (width > calc(0.5)) {}
+
+@media (width < calc(10)) {}
+
+@media (height > calc(0)) {}
+
+@media (device-width > calc(0)) {}
+
+@media (device-height > calc(0)) {}
+
+@media (resolution > calc(0)) {}
+
+@media (resolution > calc(10)) {}
+
+@media (width > calc(0dpi)) {}
+
+@media (resolution > calc(0px)) {}

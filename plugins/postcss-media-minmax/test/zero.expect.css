@@ -1,0 +1,71 @@
+@media (min-aspect-ratio: 1/100000) {}
+
+@media (min-aspect-ratio: 1/100000) {}
+
+@media (min-aspect-ratio: 1/100000) {}
+
+@media (min-aspect-ratio: 0) {}
+
+@media (max-aspect-ratio: -1/100000) {}
+
+@media (max-aspect-ratio: 0) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-height: 0.02px) {}
+
+@media (resolution > 0) {}
+
+@media (min-resolution: 0.001dpi) {}
+
+@media (min-resolution: 0.001dpi) {}
+
+@media (min-color: 1) {}
+
+@media (min-monochrome: 1) {}
+
+@media (horizontal-viewport-segments > 0) {}
+
+@media (vertical-viewport-segments > 0) {}
+
+@media not (min-aspect-ratio: 1/100000) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-width: 0.02px) {}
+
+@media (min-height: 0.02px) {}
+
+@media (min-height: 0.02px) {}
+
+@media (min-height: 0.02px) {}
+
+@media (min-device-width: 0.02px) {}
+
+@media (min-resolution: 0.001dpi) {}
+
+@media (min-resolution: 0.001dpi) {}
+
+@media (aspect-ratio > 0px) {}
+
+@media (width > 0dpi) {}
+
+@media (resolution > 0px) {}
+
+@media (color > 0px) {}
