@@ -1,5 +1,9 @@
 # Changes to CSS Parser Algorithms
 
+### Unreleased (patch)
+
+- Throw when a list of component values exceeds the maximum number of component values during mutation
+
 ### 4.0.3
 
 _November 17, 2026_
