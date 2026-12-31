@@ -3,8 +3,8 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "normal | stretch | <baseline-position> | [ <overflow-position>? <self-position> ] | anchor-center",
-		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
-		"syntax-m": "normal | stretch | <baseline-position> | [ <overflow-position>? <self-position> ] | anchor-center",
+		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
+		"syntax-m": "| anchor-origin",
 		"tests": {
 			"passing": [
 				{
@@ -15,6 +15,45 @@
 				},
 				{
 					"value": "anchor-center"
+				},
+				{
+					"value": "anchor-origin"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "start"
+				},
+				{
+					"value": "end"
+				},
+				{
+					"value": "flex-start"
+				},
+				{
+					"value": "flex-end"
+				},
+				{
+					"value": "self-start"
+				},
+				{
+					"value": "self-end"
+				},
+				{
+					"value": "baseline"
+				},
+				{
+					"value": "first baseline"
+				},
+				{
+					"value": "last baseline"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe center"
 				}
 			],
 			"failing": []
@@ -24,8 +63,8 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "auto | normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-center",
-		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-center",
-		"syntax-m": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-center",
+		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-origin | anchor-center",
+		"syntax-m": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-origin | anchor-center",
 		"tests": {
 			"passing": [
 				{
@@ -36,6 +75,48 @@
 				},
 				{
 					"value": "anchor-center"
+				},
+				{
+					"value": "anchor-origin"
+				},
+				{
+					"value": "auto"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "start"
+				},
+				{
+					"value": "end"
+				},
+				{
+					"value": "flex-start"
+				},
+				{
+					"value": "flex-end"
+				},
+				{
+					"value": "self-start"
+				},
+				{
+					"value": "self-end"
+				},
+				{
+					"value": "baseline"
+				},
+				{
+					"value": "first baseline"
+				},
+				{
+					"value": "last baseline"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe center"
 				}
 			],
 			"failing": []
@@ -337,17 +418,6 @@
 					"value": "repeat, no-repeat"
 				}
 			],
-			"failing": []
-		}
-	},
-	"background-tbd": {
-		"type": "added",
-		"comment": "",
-		"syntax-b": "",
-		"syntax-a": "<bg-layer>#",
-		"syntax-m": "<bg-layer>#",
-		"tests": {
-			"passing": [],
 			"failing": []
 		}
 	},
@@ -2306,6 +2376,17 @@
 			"failing": []
 		}
 	},
+	"display-visibility": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "normal | none",
+		"syntax-m": "normal | none",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
 	"dominant-baseline": {
 		"type": "modified",
 		"comment": "",
@@ -2330,6 +2411,50 @@
 					"value": "mathematical"
 				}
 			],
+			"failing": []
+		}
+	},
+	"environment": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "auto | none | [ <dashed-ident> || <'environment-intensity'> || <'environment-rotate'> ]#",
+		"syntax-m": "auto | none | [ <dashed-ident> || <'environment-intensity'> || <'environment-rotate'> ]#",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"environment-intensity": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<number [0,∞]>#",
+		"syntax-m": "<number [0,∞]>#",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"environment-map": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "auto | none | <dashed-ident>#",
+		"syntax-m": "auto | none | <dashed-ident>#",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"environment-rotate": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "[ <angle> && [ x | y | z | <number>{3} ]? ]#",
+		"syntax-m": "[ <angle> && [ x | y | z | <number>{3} ]? ]#",
+		"tests": {
+			"passing": [],
 			"failing": []
 		}
 	},
@@ -2652,6 +2777,54 @@
 			"failing": []
 		}
 	},
+	"font-synthesis": {
+		"type": "modified",
+		"comment": "",
+		"syntax-b": "none | [ weight || style || small-caps || position ]",
+		"syntax-a": "none | [ weight || [ style | oblique-only ] || small-caps || position ]",
+		"syntax-m": "none | [ weight || [ style | oblique-only ] || small-caps || position ]",
+		"tests": {
+			"passing": [
+				{
+					"value": "none"
+				},
+				{
+					"value": "weight"
+				},
+				{
+					"value": "style"
+				},
+				{
+					"value": "small-caps"
+				},
+				{
+					"value": "position"
+				},
+				{
+					"value": "weight style"
+				},
+				{
+					"value": "weight small-caps"
+				},
+				{
+					"value": "style position"
+				},
+				{
+					"value": "weight style small-caps position"
+				},
+				{
+					"value": "oblique-only"
+				},
+				{
+					"value": "weight oblique-only"
+				},
+				{
+					"value": "oblique-only small-caps"
+				}
+			],
+			"failing": []
+		}
+	},
 	"font-synthesis-style": {
 		"type": "modified",
 		"comment": "",
@@ -2724,6 +2897,17 @@
 		"syntax-b": "",
 		"syntax-a": "auto | content-width | content-height | content-block-size | content-inline-size",
 		"syntax-m": "auto | content-width | content-height | content-block-size | content-inline-size",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"front-limit": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<length [0,∞]> | max",
+		"syntax-m": "<length [0,∞]> | max",
 		"tests": {
 			"passing": [],
 			"failing": []
@@ -2927,6 +3111,96 @@
 			"failing": []
 		}
 	},
+	"inset": {
+		"type": "modified",
+		"comment": "",
+		"syntax-b": "<'top'>{1,4}",
+		"syntax-a": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+		"syntax-m": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "10px 20px"
+				},
+				{
+					"value": "10px 20px 30px"
+				},
+				{
+					"value": "10px 20px 30px 40px"
+				},
+				{
+					"value": "auto 10px"
+				},
+				{
+					"value": "calc(10px + 1em) 5%"
+				},
+				{
+					"value": "anchor(--foo top)"
+				},
+				{
+					"value": "anchor-size(--foo width)"
+				},
+				{
+					"value": "10px / 1px"
+				},
+				{
+					"value": "10px 20px 30px 40px / 5px"
+				},
+				{
+					"value": "auto / 1px 2px"
+				},
+				{
+					"value": "10px / auto"
+				},
+				{
+					"value": "10px / 1px auto"
+				},
+				{
+					"value": "10px 20px / 5% 10%"
+				}
+			],
+			"failing": []
+		}
+	},
+	"inset-back": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"syntax-m": "<'top'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "-5px"
+				},
+				{
+					"value": "5%"
+				},
+				{
+					"value": "calc(10px + 1em)"
+				}
+			],
+			"failing": []
+		}
+	},
 	"inset-block-end": {
 		"type": "modified",
 		"comment": "",
@@ -2946,6 +3220,66 @@
 		"syntax-m": "<'top'>",
 		"tests": {
 			"passing": [],
+			"failing": []
+		}
+	},
+	"inset-bottom": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"syntax-m": "<'top'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "5%"
+				},
+				{
+					"value": "calc(10px + 1em)"
+				},
+				{
+					"value": "anchor(--foo bottom)"
+				}
+			],
+			"failing": []
+		}
+	},
+	"inset-front": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"syntax-m": "<'top'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "-5px"
+				},
+				{
+					"value": "5%"
+				},
+				{
+					"value": "calc(10px + 1em)"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -2971,6 +3305,96 @@
 			"failing": []
 		}
 	},
+	"inset-left": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"syntax-m": "<'top'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "5%"
+				},
+				{
+					"value": "calc(10px + 1em)"
+				},
+				{
+					"value": "anchor(--foo left)"
+				}
+			],
+			"failing": []
+		}
+	},
+	"inset-right": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"syntax-m": "<'top'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "5%"
+				},
+				{
+					"value": "calc(10px + 1em)"
+				},
+				{
+					"value": "anchor(--foo right)"
+				}
+			],
+			"failing": []
+		}
+	},
+	"inset-top": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"syntax-m": "<'top'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "0"
+				},
+				{
+					"value": "10px"
+				},
+				{
+					"value": "5%"
+				},
+				{
+					"value": "calc(10px + 1em)"
+				},
+				{
+					"value": "anchor(--foo top)"
+				}
+			],
+			"failing": []
+		}
+	},
 	"isolation": {
 		"type": "modified",
 		"comment": "",
@@ -2986,10 +3410,77 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-center",
-		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]",
-		"syntax-m": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-center",
+		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin",
+		"syntax-m": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin | anchor-center",
 		"tests": {
-			"passing": [],
+			"passing": [
+				{
+					"value": "anchor-origin"
+				},
+				{
+					"value": "anchor-center"
+				},
+				{
+					"value": "normal"
+				},
+				{
+					"value": "stretch"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "start"
+				},
+				{
+					"value": "end"
+				},
+				{
+					"value": "flex-start"
+				},
+				{
+					"value": "flex-end"
+				},
+				{
+					"value": "self-start"
+				},
+				{
+					"value": "self-end"
+				},
+				{
+					"value": "left"
+				},
+				{
+					"value": "right"
+				},
+				{
+					"value": "baseline"
+				},
+				{
+					"value": "first baseline"
+				},
+				{
+					"value": "last baseline"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe end"
+				},
+				{
+					"value": "legacy"
+				},
+				{
+					"value": "legacy left"
+				},
+				{
+					"value": "legacy right"
+				},
+				{
+					"value": "legacy center"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -2997,10 +3488,68 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "auto | normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | anchor-center",
-		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
-		"syntax-m": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
+		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
+		"syntax-m": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
 		"tests": {
-			"passing": [],
+			"passing": [
+				{
+					"value": "anchor-origin"
+				},
+				{
+					"value": "anchor-center"
+				},
+				{
+					"value": "auto"
+				},
+				{
+					"value": "normal"
+				},
+				{
+					"value": "stretch"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "start"
+				},
+				{
+					"value": "end"
+				},
+				{
+					"value": "flex-start"
+				},
+				{
+					"value": "flex-end"
+				},
+				{
+					"value": "self-start"
+				},
+				{
+					"value": "self-end"
+				},
+				{
+					"value": "left"
+				},
+				{
+					"value": "right"
+				},
+				{
+					"value": "baseline"
+				},
+				{
+					"value": "first baseline"
+				},
+				{
+					"value": "last baseline"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe end"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -3008,10 +3557,35 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "none | <integer>",
-		"syntax-a": "none | [ <integer [1,∞]> || auto || <block-ellipsis> ] -webkit-legacy?",
+		"syntax-a": "none | [ <integer [1,∞]> || auto || <'block-ellipsis'> ] -webkit-legacy?",
 		"syntax-m": "none | [ <integer [1,∞]> || auto || <'block-ellipsis'> ] -webkit-legacy?",
 		"tests": {
-			"passing": [],
+			"passing": [
+				{
+					"value": "none"
+				},
+				{
+					"value": "1"
+				},
+				{
+					"value": "2 auto"
+				},
+				{
+					"value": "2 ellipsis"
+				},
+				{
+					"value": "2 \"…\""
+				},
+				{
+					"value": "2 auto \"…\""
+				},
+				{
+					"value": "2 \"…\" -webkit-legacy"
+				},
+				{
+					"value": "2 auto \"…\" -webkit-legacy"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -3729,6 +4303,17 @@
 			"failing": []
 		}
 	},
+	"overscroll-container-type": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "auto | push | overlay | none",
+		"syntax-m": "auto | push | overlay | none",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
 	"page-break-after": {
 		"type": "modified",
 		"comment": "",
@@ -3806,6 +4391,123 @@
 			"failing": []
 		}
 	},
+	"place-items": {
+		"type": "modified",
+		"comment": "",
+		"syntax-b": "<'align-items'> <'justify-items'>?",
+		"syntax-a": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
+		"syntax-m": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "normal"
+				},
+				{
+					"value": "stretch"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "start end"
+				},
+				{
+					"value": "center left"
+				},
+				{
+					"value": "baseline"
+				},
+				{
+					"value": "first baseline"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe end"
+				},
+				{
+					"value": "center legacy center"
+				},
+				{
+					"value": "center / front"
+				},
+				{
+					"value": "start end / back"
+				},
+				{
+					"value": "stretch / normal"
+				},
+				{
+					"value": "center / anchor-origin"
+				},
+				{
+					"value": "normal / safe back"
+				}
+			],
+			"failing": []
+		}
+	},
+	"place-self": {
+		"type": "modified",
+		"comment": "",
+		"syntax-b": "<'align-self'> <'justify-self'>?",
+		"syntax-a": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
+		"syntax-m": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "normal"
+				},
+				{
+					"value": "stretch"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "start end"
+				},
+				{
+					"value": "center left"
+				},
+				{
+					"value": "baseline"
+				},
+				{
+					"value": "first baseline"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe end"
+				},
+				{
+					"value": "center / front"
+				},
+				{
+					"value": "start end / back"
+				},
+				{
+					"value": "stretch / normal"
+				},
+				{
+					"value": "auto / anchor-origin"
+				},
+				{
+					"value": "center / safe back"
+				},
+				{
+					"value": "center / auto"
+				}
+			],
+			"failing": []
+		}
+	},
 	"pointer-events": {
 		"type": "modified",
 		"comment": "",
@@ -3850,14 +4552,72 @@
 			"failing": []
 		}
 	},
+	"portal-action": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]",
+		"syntax-m": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"portal-stage": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?",
+		"syntax-m": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"portal-transform": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?",
+		"syntax-m": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
 	"position": {
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "static | relative | absolute | sticky | fixed | -webkit-sticky",
-		"syntax-a": "static | relative | absolute | sticky | fixed | <running()>",
-		"syntax-m": "| <running()>",
+		"syntax-a": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>",
+		"syntax-m": "| spatial-absolute | <running()>",
 		"tests": {
-			"passing": [],
+			"passing": [
+				{
+					"value": "static"
+				},
+				{
+					"value": "relative"
+				},
+				{
+					"value": "absolute"
+				},
+				{
+					"value": "sticky"
+				},
+				{
+					"value": "fixed"
+				},
+				{
+					"value": "-webkit-sticky"
+				},
+				{
+					"value": "spatial-absolute"
+				},
+				{
+					"value": "running(header)"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -3867,6 +4627,219 @@
 		"syntax-b": "auto | none | <anchor-name>",
 		"syntax-a": "normal | none | auto | <anchor-name> | match-parent",
 		"syntax-m": "| normal | match-parent",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"position-area": {
+		"type": "modified",
+		"comment": "",
+		"syntax-b": "none | <position-area>",
+		"syntax-a": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin",
+		"syntax-m": "none | <position-area> [ / [ front | center | back | span-front | span-back | span-all | origin ] ]? | [ front | center | back | span-front | span-back | span-all ]",
+		"tests": {
+			"passing": [
+				{
+					"value": "none"
+				},
+				{
+					"value": "top left"
+				},
+				{
+					"value": "top left / front"
+				},
+				{
+					"value": "top left / span-back"
+				},
+				{
+					"value": "front"
+				},
+				{
+					"value": "span-front"
+				},
+				{
+					"value": "origin"
+				},
+				{
+					"value": "top origin"
+				},
+				{
+					"value": "origin left"
+				},
+				{
+					"value": "top left / origin"
+				},
+				{
+					"value": "top"
+				},
+				{
+					"value": "bottom"
+				},
+				{
+					"value": "left"
+				},
+				{
+					"value": "right"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "span-left"
+				},
+				{
+					"value": "span-right"
+				},
+				{
+					"value": "span-top"
+				},
+				{
+					"value": "span-bottom"
+				},
+				{
+					"value": "span-all"
+				},
+				{
+					"value": "x-start"
+				},
+				{
+					"value": "x-end"
+				},
+				{
+					"value": "y-start"
+				},
+				{
+					"value": "y-end"
+				},
+				{
+					"value": "self-x-start"
+				},
+				{
+					"value": "self-x-end"
+				},
+				{
+					"value": "self-y-start"
+				},
+				{
+					"value": "self-y-end"
+				},
+				{
+					"value": "span-x-start"
+				},
+				{
+					"value": "span-y-start"
+				},
+				{
+					"value": "block-start"
+				},
+				{
+					"value": "block-end"
+				},
+				{
+					"value": "inline-start"
+				},
+				{
+					"value": "inline-end"
+				},
+				{
+					"value": "self-block-start"
+				},
+				{
+					"value": "self-inline-end"
+				},
+				{
+					"value": "start"
+				},
+				{
+					"value": "end"
+				},
+				{
+					"value": "self-start"
+				},
+				{
+					"value": "self-end"
+				},
+				{
+					"value": "bottom right"
+				},
+				{
+					"value": "center center"
+				},
+				{
+					"value": "span-top span-left"
+				},
+				{
+					"value": "block-start inline-end"
+				},
+				{
+					"value": "start end"
+				},
+				{
+					"value": "self-start self-end"
+				},
+				{
+					"value": "self-block-start self-inline-end"
+				},
+				{
+					"value": "x-start y-end"
+				},
+				{
+					"value": "self-x-start self-y-end"
+				},
+				{
+					"value": "top span-all"
+				},
+				{
+					"value": "left span-all"
+				},
+				{
+					"value": "back"
+				},
+				{
+					"value": "span-back"
+				},
+				{
+					"value": "top left / center"
+				},
+				{
+					"value": "top left / back"
+				},
+				{
+					"value": "top left / span-front"
+				},
+				{
+					"value": "top left / span-all"
+				},
+				{
+					"value": "center / back"
+				},
+				{
+					"value": "top / front"
+				},
+				{
+					"value": "span-all / front"
+				}
+			],
+			"failing": [
+				{
+					"value": "top left /"
+				},
+				{
+					"value": "front back"
+				},
+				{
+					"value": "top left / invalid"
+				}
+			]
+		}
+	},
+	"position-context": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "container | anchor",
+		"syntax-m": "container | anchor",
 		"tests": {
 			"passing": [],
 			"failing": []
@@ -3898,7 +4871,7 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "none | auto | [ <string> <string> ]+",
-		"syntax-a": "auto | none | bikeshed-this | [ <string> <string> ]+",
+		"syntax-a": "auto | none | [ <string> <string> ]+",
 		"syntax-m": "auto | none | [ <string> <string> ]+",
 		"tests": {
 			"passing": [],
@@ -3913,6 +4886,48 @@
 		"syntax-m": "<length-percentage [0,∞]>",
 		"tests": {
 			"passing": [],
+			"failing": []
+		}
+	},
+	"reading-flow": {
+		"type": "modified",
+		"comment": "",
+		"syntax-b": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order",
+		"syntax-a": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order | grid-lanes-flow | grid-lanes-track | grid-lanes-order",
+		"syntax-m": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order | grid-lanes-flow | grid-lanes-track | grid-lanes-order",
+		"tests": {
+			"passing": [
+				{
+					"value": "normal"
+				},
+				{
+					"value": "source-order"
+				},
+				{
+					"value": "flex-visual"
+				},
+				{
+					"value": "flex-flow"
+				},
+				{
+					"value": "grid-rows"
+				},
+				{
+					"value": "grid-columns"
+				},
+				{
+					"value": "grid-order"
+				},
+				{
+					"value": "grid-lanes-flow"
+				},
+				{
+					"value": "grid-lanes-track"
+				},
+				{
+					"value": "grid-lanes-order"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -4521,6 +5536,17 @@
 			"failing": []
 		}
 	},
+	"spatial": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "none | page | portal",
+		"syntax-m": "none | page | portal",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
 	"spatial-navigation-action": {
 		"type": "added",
 		"comment": "",
@@ -4802,6 +5828,17 @@
 		"syntax-b": "auto | start | end | left | right | center | justify",
 		"syntax-a": "auto | start | end | left | right | center | justify | match-parent",
 		"syntax-m": "| match-parent",
+		"tests": {
+			"passing": [],
+			"failing": []
+		}
+	},
+	"text-autospace-size": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<number [0,∞]>",
+		"syntax-m": "<number [0,∞]>",
 		"tests": {
 			"passing": [],
 			"failing": []
@@ -5445,10 +6482,32 @@
 		"type": "modified",
 		"comment": "",
 		"syntax-b": "normal | break-all | keep-all | break-word | auto-phrase",
-		"syntax-a": "normal | break-all | keep-all | manual | auto-phrase | break-word",
-		"syntax-m": "| manual",
+		"syntax-a": "normal | break-all | keep-all | keep-hangul | manual | auto-phrase | break-word",
+		"syntax-m": "| keep-hangul | manual",
 		"tests": {
-			"passing": [],
+			"passing": [
+				{
+					"value": "normal"
+				},
+				{
+					"value": "break-all"
+				},
+				{
+					"value": "keep-all"
+				},
+				{
+					"value": "break-word"
+				},
+				{
+					"value": "auto-phrase"
+				},
+				{
+					"value": "manual"
+				},
+				{
+					"value": "keep-hangul"
+				}
+			],
 			"failing": []
 		}
 	},
@@ -5625,6 +6684,75 @@
 					"value": "10"
 				}
 			]
+		}
+	},
+	"z-align-items": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "<overflow-position>? [ normal | front | center | back ] | anchor-origin",
+		"syntax-m": "<overflow-position>? [ normal | front | center | back ] | anchor-origin",
+		"tests": {
+			"passing": [
+				{
+					"value": "normal"
+				},
+				{
+					"value": "front"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "back"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe back"
+				},
+				{
+					"value": "anchor-origin"
+				}
+			],
+			"failing": []
+		}
+	},
+	"z-align-self": {
+		"type": "added",
+		"comment": "",
+		"syntax-b": "",
+		"syntax-a": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin",
+		"syntax-m": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin",
+		"tests": {
+			"passing": [
+				{
+					"value": "auto"
+				},
+				{
+					"value": "normal"
+				},
+				{
+					"value": "front"
+				},
+				{
+					"value": "center"
+				},
+				{
+					"value": "back"
+				},
+				{
+					"value": "safe center"
+				},
+				{
+					"value": "unsafe back"
+				},
+				{
+					"value": "anchor-origin"
+				}
+			],
+			"failing": []
 		}
 	},
 	"z-index": {

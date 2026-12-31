@@ -210,6 +210,32 @@
 			}
 		}
 	},
+	"environment-map": {
+		"descriptors": {
+			"format": {
+				"type": "added",
+				"comment": "",
+				"syntax-b": "",
+				"syntax-a": "equirectangular | cube",
+				"syntax-m": "equirectangular | cube",
+				"tests": {
+					"passing": [],
+					"failing": []
+				}
+			},
+			"src": {
+				"type": "added",
+				"comment": "",
+				"syntax-b": "",
+				"syntax-a": "<image>{1,6}",
+				"syntax-m": "<image>{1,6}",
+				"tests": {
+					"passing": [],
+					"failing": []
+				}
+			}
+		}
+	},
 	"font-face": {
 		"descriptors": {
 			"ascent-override": {

@@ -12,10 +12,10 @@
 		"syntax": "normal | <baseline-position> | <content-distribution> | <overflow-position>? <content-position>"
 	},
 	"align-items": {
-		"syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>"
+		"syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin"
 	},
 	"align-self": {
-		"syntax": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-center"
+		"syntax": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-origin | anchor-center"
 	},
 	"align-tracks": {
 		"syntax": "[ normal | <baseline-position> | <content-distribution> | <overflow-position>? <content-position> ]#"
@@ -163,9 +163,6 @@
 	},
 	"background-size": {
 		"syntax": "<bg-size>#"
-	},
-	"background-tbd": {
-		"syntax": "<bg-layer>#"
 	},
 	"baseline-shift": {
 		"syntax": "<length-percentage> | sub | super | top | center | bottom"
@@ -890,6 +887,9 @@
 	"display": {
 		"syntax": "[ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | grid-lanes | inline-grid-lanes | <display-outside> || [ <display-inside> | math ]"
 	},
+	"display-visibility": {
+		"syntax": "normal | none"
+	},
 	"dominant-baseline": {
 		"syntax": "auto | <baseline-metric>"
 	},
@@ -898,6 +898,18 @@
 	},
 	"empty-cells": {
 		"syntax": "show | hide"
+	},
+	"environment": {
+		"syntax": "auto | none | [ <dashed-ident> || <'environment-intensity'> || <'environment-rotate'> ]#"
+	},
+	"environment-intensity": {
+		"syntax": "<number [0,∞]>#"
+	},
+	"environment-map": {
+		"syntax": "auto | none | <dashed-ident>#"
+	},
+	"environment-rotate": {
+		"syntax": "[ <angle> && [ x | y | z | <number>{3} ]? ]#"
 	},
 	"event-trigger": {
 		"syntax": "none | [ <'event-trigger-name'> <'event-trigger-source'> ]#"
@@ -1071,7 +1083,7 @@
 		"syntax": "normal | italic | left | right | oblique <angle [-90deg,90deg]>?"
 	},
 	"font-synthesis": {
-		"syntax": "none | [ weight || style || small-caps || position ]"
+		"syntax": "none | [ weight || [ style | oblique-only ] || small-caps || position ]"
 	},
 	"font-synthesis-position": {
 		"syntax": "auto | none"
@@ -1132,6 +1144,9 @@
 	},
 	"frame-sizing": {
 		"syntax": "auto | content-width | content-height | content-block-size | content-inline-size"
+	},
+	"front-limit": {
+		"syntax": "<length [0,∞]> | max"
 	},
 	"gap": {
 		"syntax": "<'row-gap'> <'column-gap'>?"
@@ -1284,7 +1299,10 @@
 		"syntax": "auto | none"
 	},
 	"inset": {
-		"syntax": "<'top'>{1,4}"
+		"syntax": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?"
+	},
+	"inset-back": {
+		"syntax": "<'top'>"
 	},
 	"inset-block": {
 		"syntax": "<'top'>{1,2}"
@@ -1295,6 +1313,12 @@
 	"inset-block-start": {
 		"syntax": "auto | <length-percentage>"
 	},
+	"inset-bottom": {
+		"syntax": "<'top'>"
+	},
+	"inset-front": {
+		"syntax": "<'top'>"
+	},
 	"inset-inline": {
 		"syntax": "<'top'>{1,2}"
 	},
@@ -1303,6 +1327,15 @@
 	},
 	"inset-inline-start": {
 		"syntax": "auto | <length-percentage>"
+	},
+	"inset-left": {
+		"syntax": "<'top'>"
+	},
+	"inset-right": {
+		"syntax": "<'top'>"
+	},
+	"inset-top": {
+		"syntax": "<'top'>"
 	},
 	"interactivity": {
 		"syntax": "auto | inert"
@@ -1329,10 +1362,10 @@
 		"syntax": "normal | <content-distribution> | <overflow-position>? [ <content-position> | left | right ]"
 	},
 	"justify-items": {
-		"syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]"
+		"syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin"
 	},
 	"justify-self": {
-		"syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center"
+		"syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center"
 	},
 	"justify-tracks": {
 		"syntax": "[ normal | <content-distribution> | <overflow-position>? [ <content-position> | left | right ] ]#"
@@ -1353,7 +1386,7 @@
 		"syntax": "auto | loose | normal | strict | anywhere"
 	},
 	"line-clamp": {
-		"syntax": "none | [ <integer [1,∞]> || auto || <block-ellipsis> ] -webkit-legacy?"
+		"syntax": "none | [ <integer [1,∞]> || auto || <'block-ellipsis'> ] -webkit-legacy?"
 	},
 	"-webkit-line-clamp": {
 		"syntax": "none | <integer>"
@@ -1754,6 +1787,9 @@
 	"overscroll-behavior-y": {
 		"syntax": "contain | none | auto | chain"
 	},
+	"overscroll-container-type": {
+		"syntax": "auto | push | overlay | none"
+	},
 	"padding": {
 		"syntax": "<'padding-top'>{1,4}"
 	},
@@ -1824,10 +1860,10 @@
 		"syntax": "<'align-content'> <'justify-content'>?"
 	},
 	"place-items": {
-		"syntax": "<'align-items'> <'justify-items'>?"
+		"syntax": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>"
 	},
 	"place-self": {
-		"syntax": "<'align-self'> <'justify-self'>?"
+		"syntax": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>"
 	},
 	"pointer-events": {
 		"syntax": "auto | bounding-box | visiblePainted | visibleFill | visibleStroke | visible | painted | fill | stroke | all | none"
@@ -1841,14 +1877,26 @@
 	"pointer-timeline-name": {
 		"syntax": "[ none | <dashed-ident> ]#"
 	},
+	"portal-action": {
+		"syntax": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]"
+	},
+	"portal-stage": {
+		"syntax": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?"
+	},
+	"portal-transform": {
+		"syntax": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?"
+	},
 	"position": {
-		"syntax": "static | relative | absolute | sticky | fixed | <running()>"
+		"syntax": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>"
 	},
 	"position-anchor": {
 		"syntax": "normal | none | auto | <anchor-name> | match-parent"
 	},
 	"position-area": {
-		"syntax": "none | <position-area>"
+		"syntax": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin"
+	},
+	"position-context": {
+		"syntax": "container | anchor"
 	},
 	"position-try": {
 		"syntax": "<'position-try-order'>? <'position-try-fallbacks'>"
@@ -1872,13 +1920,13 @@
 		"syntax": "economy | exact"
 	},
 	"quotes": {
-		"syntax": "auto | none | bikeshed-this | [ <string> <string> ]+"
+		"syntax": "auto | none | [ <string> <string> ]+"
 	},
 	"r": {
 		"syntax": "<length-percentage [0,∞]>"
 	},
 	"reading-flow": {
-		"syntax": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order"
+		"syntax": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order | grid-lanes-flow | grid-lanes-track | grid-lanes-order"
 	},
 	"reading-order": {
 		"syntax": "<integer>"
@@ -2222,6 +2270,9 @@
 	"slider-orientation": {
 		"syntax": "auto | left-to-right | right-to-left | top-to-bottom | bottom-to-top"
 	},
+	"spatial": {
+		"syntax": "none | page | portal"
+	},
 	"spatial-navigation-action": {
 		"syntax": "auto | focus | scroll"
 	},
@@ -2338,6 +2389,9 @@
 	},
 	"-ms-text-autospace": {
 		"syntax": "none | ideograph-alpha | ideograph-numeric | ideograph-parenthesis | ideograph-space"
+	},
+	"text-autospace-size": {
+		"syntax": "<number [0,∞]>"
 	},
 	"-moz-text-blink": {
 		"syntax": "none | blink"
@@ -2679,7 +2733,7 @@
 		"syntax": "default | menu | tooltip | sheet | none"
 	},
 	"word-break": {
-		"syntax": "normal | break-all | keep-all | manual | auto-phrase | break-word"
+		"syntax": "normal | break-all | keep-all | keep-hangul | manual | auto-phrase | break-word"
 	},
 	"word-space-transform": {
 		"syntax": "none | [ space | ideographic-space ] && auto-phrase?"
@@ -2722,6 +2776,12 @@
 	},
 	"y": {
 		"syntax": "<length-percentage>"
+	},
+	"z-align-items": {
+		"syntax": "<overflow-position>? [ normal | front | center | back ] | anchor-origin"
+	},
+	"z-align-self": {
+		"syntax": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin"
 	},
 	"z-index": {
 		"syntax": "auto | <integer> | inherit"

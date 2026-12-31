@@ -2,13 +2,13 @@
 	"align-items": {
 		"type": "modified",
 		"syntax-b": "normal | stretch | <baseline-position> | [ <overflow-position>? <self-position> ] | anchor-center",
-		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
+		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
 		"comment": ""
 	},
 	"align-self": {
 		"type": "modified",
 		"syntax-b": "auto | normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-center",
-		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-center",
+		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> ] | stretch | <baseline-position> | anchor-origin | anchor-center",
 		"comment": ""
 	},
 	"alignment-baseline": {
@@ -105,12 +105,6 @@
 		"type": "added",
 		"syntax-b": "",
 		"syntax-a": "<repetition>#",
-		"comment": ""
-	},
-	"background-tbd": {
-		"type": "added",
-		"syntax-b": "",
-		"syntax-a": "<bg-layer>#",
 		"comment": ""
 	},
 	"baseline-shift": {
@@ -941,10 +935,40 @@
 		"syntax-a": "[ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | grid-lanes | inline-grid-lanes | <display-outside> || [ <display-inside> | math ]",
 		"comment": ""
 	},
+	"display-visibility": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "normal | none",
+		"comment": ""
+	},
 	"dominant-baseline": {
 		"type": "modified",
 		"syntax-b": "auto | use-script | no-change | reset-size | ideographic | alphabetic | hanging | mathematical | central | middle | text-after-edge | text-before-edge",
 		"syntax-a": "auto | <baseline-metric>",
+		"comment": ""
+	},
+	"environment": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "auto | none | [ <dashed-ident> || <'environment-intensity'> || <'environment-rotate'> ]#",
+		"comment": ""
+	},
+	"environment-intensity": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<number [0,∞]>#",
+		"comment": ""
+	},
+	"environment-map": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "auto | none | <dashed-ident>#",
+		"comment": ""
+	},
+	"environment-rotate": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "[ <angle> && [ x | y | z | <number>{3} ]? ]#",
 		"comment": ""
 	},
 	"event-trigger": {
@@ -1121,6 +1145,12 @@
 		"syntax-a": "normal | italic | left | right | oblique <angle [-90deg,90deg]>?",
 		"comment": ""
 	},
+	"font-synthesis": {
+		"type": "modified",
+		"syntax-b": "none | [ weight || style || small-caps || position ]",
+		"syntax-a": "none | [ weight || [ style | oblique-only ] || small-caps || position ]",
+		"comment": ""
+	},
 	"font-synthesis-style": {
 		"type": "modified",
 		"syntax-b": "auto | none",
@@ -1161,6 +1191,12 @@
 		"type": "added",
 		"syntax-b": "",
 		"syntax-a": "auto | content-width | content-height | content-block-size | content-inline-size",
+		"comment": ""
+	},
+	"front-limit": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<length [0,∞]> | max",
 		"comment": ""
 	},
 	"glyph-orientation-vertical": {
@@ -1271,6 +1307,18 @@
 		"syntax-a": "auto | none",
 		"comment": ""
 	},
+	"inset": {
+		"type": "modified",
+		"syntax-b": "<'top'>{1,4}",
+		"syntax-a": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+		"comment": ""
+	},
+	"inset-back": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"comment": ""
+	},
 	"inset-block-end": {
 		"type": "modified",
 		"syntax-b": "<'top'>",
@@ -1281,6 +1329,18 @@
 		"type": "modified",
 		"syntax-b": "<'top'>",
 		"syntax-a": "auto | <length-percentage>",
+		"comment": ""
+	},
+	"inset-bottom": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"comment": ""
+	},
+	"inset-front": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
 		"comment": ""
 	},
 	"inset-inline-end": {
@@ -1295,6 +1355,24 @@
 		"syntax-a": "auto | <length-percentage>",
 		"comment": ""
 	},
+	"inset-left": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"comment": ""
+	},
+	"inset-right": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"comment": ""
+	},
+	"inset-top": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<'top'>",
+		"comment": ""
+	},
 	"isolation": {
 		"type": "modified",
 		"syntax-b": "auto | isolate",
@@ -1304,19 +1382,19 @@
 	"justify-items": {
 		"type": "modified",
 		"syntax-b": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-center",
-		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]",
+		"syntax-a": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin",
 		"comment": ""
 	},
 	"justify-self": {
 		"type": "modified",
 		"syntax-b": "auto | normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | anchor-center",
-		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
+		"syntax-a": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
 		"comment": ""
 	},
 	"line-clamp": {
 		"type": "modified",
 		"syntax-b": "none | <integer>",
-		"syntax-a": "none | [ <integer [1,∞]> || auto || <block-ellipsis> ] -webkit-legacy?",
+		"syntax-a": "none | [ <integer [1,∞]> || auto || <'block-ellipsis'> ] -webkit-legacy?",
 		"comment": ""
 	},
 	"line-fit-edge": {
@@ -1691,6 +1769,12 @@
 		"syntax-a": "contain | none | auto | chain",
 		"comment": ""
 	},
+	"overscroll-container-type": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "auto | push | overlay | none",
+		"comment": ""
+	},
 	"page-break-after": {
 		"type": "modified",
 		"syntax-b": "auto | always | avoid | left | right | recto | verso",
@@ -1733,6 +1817,18 @@
 		"syntax-a": "none | <length [0,∞]>",
 		"comment": ""
 	},
+	"place-items": {
+		"type": "modified",
+		"syntax-b": "<'align-items'> <'justify-items'>?",
+		"syntax-a": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
+		"comment": ""
+	},
+	"place-self": {
+		"type": "modified",
+		"syntax-b": "<'align-self'> <'justify-self'>?",
+		"syntax-a": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
+		"comment": ""
+	},
 	"pointer-events": {
 		"type": "modified",
 		"syntax-b": "auto | none | visiblePainted | visibleFill | visibleStroke | visible | painted | fill | stroke | all | inherit",
@@ -1757,16 +1853,46 @@
 		"syntax-a": "[ none | <dashed-ident> ]#",
 		"comment": ""
 	},
+	"portal-action": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]",
+		"comment": ""
+	},
+	"portal-stage": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?",
+		"comment": ""
+	},
+	"portal-transform": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?",
+		"comment": ""
+	},
 	"position": {
 		"type": "modified",
 		"syntax-b": "static | relative | absolute | sticky | fixed | -webkit-sticky",
-		"syntax-a": "static | relative | absolute | sticky | fixed | <running()>",
+		"syntax-a": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>",
 		"comment": ""
 	},
 	"position-anchor": {
 		"type": "modified",
 		"syntax-b": "auto | none | <anchor-name>",
 		"syntax-a": "normal | none | auto | <anchor-name> | match-parent",
+		"comment": ""
+	},
+	"position-area": {
+		"type": "modified",
+		"syntax-b": "none | <position-area>",
+		"syntax-a": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin",
+		"comment": ""
+	},
+	"position-context": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "container | anchor",
 		"comment": ""
 	},
 	"position-try-fallbacks": {
@@ -1784,13 +1910,19 @@
 	"quotes": {
 		"type": "modified",
 		"syntax-b": "none | auto | [ <string> <string> ]+",
-		"syntax-a": "auto | none | bikeshed-this | [ <string> <string> ]+",
+		"syntax-a": "auto | none | [ <string> <string> ]+",
 		"comment": ""
 	},
 	"r": {
 		"type": "modified",
 		"syntax-b": "<length> | <percentage>",
 		"syntax-a": "<length-percentage [0,∞]>",
+		"comment": ""
+	},
+	"reading-flow": {
+		"type": "modified",
+		"syntax-b": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order",
+		"syntax-a": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order | grid-lanes-flow | grid-lanes-track | grid-lanes-order",
 		"comment": ""
 	},
 	"region-fragment": {
@@ -2123,6 +2255,12 @@
 		"syntax-a": "auto | left-to-right | right-to-left | top-to-bottom | bottom-to-top",
 		"comment": ""
 	},
+	"spatial": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "none | page | portal",
+		"comment": ""
+	},
 	"spatial-navigation-action": {
 		"type": "added",
 		"syntax-b": "",
@@ -2277,6 +2415,12 @@
 		"type": "modified",
 		"syntax-b": "auto | start | end | left | right | center | justify",
 		"syntax-a": "auto | start | end | left | right | center | justify | match-parent",
+		"comment": ""
+	},
+	"text-autospace-size": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<number [0,∞]>",
 		"comment": ""
 	},
 	"text-combine-upright": {
@@ -2594,7 +2738,7 @@
 	"word-break": {
 		"type": "modified",
 		"syntax-b": "normal | break-all | keep-all | break-word | auto-phrase",
-		"syntax-a": "normal | break-all | keep-all | manual | auto-phrase | break-word",
+		"syntax-a": "normal | break-all | keep-all | keep-hangul | manual | auto-phrase | break-word",
 		"comment": ""
 	},
 	"word-space-transform": {
@@ -2661,6 +2805,18 @@
 		"type": "modified",
 		"syntax-b": "<length> | <percentage>",
 		"syntax-a": "<length-percentage>",
+		"comment": ""
+	},
+	"z-align-items": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "<overflow-position>? [ normal | front | center | back ] | anchor-origin",
+		"comment": ""
+	},
+	"z-align-self": {
+		"type": "added",
+		"syntax-b": "",
+		"syntax-a": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin",
 		"comment": ""
 	},
 	"z-index": {

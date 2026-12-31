@@ -101,7 +101,11 @@ export const logicalPropertyGroups = new Map([
 			"inset-inline-start",
 			"left",
 			"right",
-			"top"
+			"top",
+			"inset-top",
+			"inset-right",
+			"inset-bottom",
+			"inset-left"
 		]
 	],
 	[

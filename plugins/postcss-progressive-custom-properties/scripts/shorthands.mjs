@@ -63,6 +63,22 @@ for (const [alias, target] of [
 	shorthands.set(alias, list);
 }
 
+// Compensate for https://github.com/w3c/csswg-drafts/issues/15164 and the missing spatial longhands on the `inset` shorthand.
+for (const [alias, target] of [
+	['inset-top', 'top'],
+	['inset-right', 'right'],
+	['inset-bottom', 'bottom'],
+	['inset-left', 'left'],
+]) {
+	shorthands.set(alias, new Set([target]));
+	logicalPropertyGroups.get('inset')?.add(alias);
+}
+
+const inset = shorthands.get('inset') ?? new Set();
+inset.add('inset-back');
+inset.add('inset-front');
+shorthands.set('inset', inset);
+
 function flatten(x) {
 	let didFlatten = false;
 

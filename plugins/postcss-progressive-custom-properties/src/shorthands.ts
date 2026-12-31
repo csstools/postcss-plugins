@@ -416,7 +416,9 @@ export const shorthands = new Map([
 			"inset-block-end",
 			"inset-block-start",
 			"inset-inline-end",
-			"inset-inline-start"
+			"inset-inline-start",
+			"inset-back",
+			"inset-front"
 		]
 	],
 	[
@@ -756,6 +758,14 @@ export const shorthands = new Map([
 		]
 	],
 	[
+		"environment",
+		[
+			"environment-map",
+			"environment-intensity",
+			"environment-rotate"
+		]
+	],
+	[
 		"flex",
 		[
 			"flex-grow",
@@ -879,10 +889,34 @@ export const shorthands = new Map([
 		]
 	],
 	[
+		"inset-bottom",
+		[
+			"bottom"
+		]
+	],
+	[
 		"inset-inline",
 		[
 			"inset-inline-start",
 			"inset-inline-end"
+		]
+	],
+	[
+		"inset-left",
+		[
+			"left"
+		]
+	],
+	[
+		"inset-right",
+		[
+			"right"
+		]
+	],
+	[
+		"inset-top",
+		[
+			"top"
 		]
 	],
 	[
