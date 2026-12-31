@@ -219,6 +219,17 @@
 }
 }
 
+/* Legacy comma-separated hsl with alpha must only apply when the four-argument form is supported. */
+.hsl-comma-alpha {
+	--color: red;
+	color: var(--color);
+}
+@supports (color: hsl(0, 0%, 0%, 0)) {
+.hsl-comma-alpha {
+	--color: hsl(0, 0%, 0%, 0.5);
+}
+}
+
 /* Keyframes preserve later declarations and independent support conditions without duplicating the whole rule. */
 @keyframes later-plain-declaration {
 	to {
@@ -332,6 +343,18 @@
 @keyframes multiple-independent-conditions {
 	to {
 		--color: red;
+		--mix: red;
+		--image: none;
+		--size: 1px;
+		--light: red;
+	}
+}
+
+@supports (color: oklab(0% 0 0%)) or (color: color-mix(in lch, red, blue)) or (background-image: image(red)) or (width: 1vi) or (color: light-dark(red, red)) {
+
+@keyframes multiple-independent-conditions {
+	to {
+		--color: red;
 		--color: var(--csstools-keyframes-1fbazgt-0, red);
 		--mix: red;
 		--mix: var(--csstools-keyframes-1fbazgt-1, red);
@@ -342,6 +365,7 @@
 		--light: red;
 		--light: var(--csstools-keyframes-1fbazgt-4, red);
 	}
+}
 }
 
 /* @property and @function declarations can also be overridden later. */
@@ -374,4 +398,123 @@
 	result: rgb(87 107 149 / var(--opacity));
 	result: blue;
 	}
+}
+
+/* Case-insensitive CSS syntax. */
+.case-insensitive-syntax {
+	--color: red;
+	--inline-size: 1px;
+	content: "fallback";
+}
+@supports (color: oklab(0% 0 0%)) {
+.case-insensitive-syntax {
+	--color: OKLCH(0.96 0.08 58);
+}
+}
+@supports (width: 1vi) {
+.case-insensitive-syntax {
+	--inline-size: 2VI;
+}
+}
+@supports (content: "a" / "a") {
+.case-insensitive-syntax {
+	CONTENT: "enhanced" / var(--alt);
+}
+}
+
+/* Comments inside function values. */
+.comments-in-values {
+	--color: red;
+	--mix: red;
+	--rgb: red;
+}
+@supports (color: oklab(0% 0 0%)) {
+.comments-in-values {
+	--color: oklch(0.96/**/0.08 58);
+}
+}
+@supports (color: color-mix(in lch, red, blue)) {
+.comments-in-values {
+	--mix: color-mix(in/**/lch, red/**/50%, blue);
+}
+}
+@supports (color: rgb(0 0 0 / 0)) {
+.comments-in-values {
+	--rgb: rgb(1/**/ 2 3 / 0.5);
+}
+}
+
+/* Keyframes inside unrelated and matching @supports rules. */
+@supports (display: grid) {
+	@keyframes unrelated-supports {
+		to {
+			--color: red;
+		}
+	}
+	@supports (color: oklab(0% 0 0%)) {
+	@keyframes unrelated-supports {
+		to {
+			--color: red;
+			--color: oklch(0.96 0.08 58);
+		}
+	}
+	}
+}
+
+@supports (color: oklab(0% 0 0)) {
+	@keyframes matching-supports {
+		to {
+			--color: red;
+		}
+	}
+	@supports (color: oklab(0% 0 0%)) {
+	@keyframes matching-supports {
+		to {
+			--color: red;
+			--color: oklch(0.96 0.08 58);
+		}
+	}
+	}
+}
+
+/* Prefixed keyframes. */
+@-webkit-keyframes prefixed-keyframes {
+	to {
+		--color: red;
+	}
+}
+@supports (color: oklab(0% 0 0%)) {
+@-webkit-keyframes prefixed-keyframes {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+	}
+}
+}
+
+/* Descriptor at-rules keep required descriptors. */
+@font-face {
+	font-family: TestFont;
+	font-weight: 400;
+	src: url("a.woff2");
+}
+@supports (background-image: image(red)) {
+@font-face {
+	font-family: TestFont;
+	font-weight: 400;
+	src: image(var(--font));
+}
+}
+
+@counter-style test-counter {
+	system: cyclic;
+	symbols: "a";
+}
+
+@supports (background-image: image(red)) {
+
+@counter-style test-counter {
+	system: cyclic;
+	symbols: image(var(--symbol));
+}
 }

@@ -7,10 +7,12 @@ import { matches } from './match';
 
 export function conditionsFromValue(declaration: Declaration, mustContainVariable = false): Array<string> {
 	const value = declaration.value;
+	const lowerCaseValue = value.toLowerCase();
+	const declarationProperty = declaration.prop.toLowerCase();
 	const supportConditions: Array<string> = [];
 
 	const relevantMatchers = matchers.filter((matcher) => {
-		return value.includes(matcher.sniff) && (matcher.only_on_property ?? declaration.prop) === declaration.prop;
+		return lowerCaseValue.includes(matcher.sniff.toLowerCase()) && (matcher.only_on_property?.toLowerCase() ?? declarationProperty) === declarationProperty;
 	});
 
 	let hasVariable = false;

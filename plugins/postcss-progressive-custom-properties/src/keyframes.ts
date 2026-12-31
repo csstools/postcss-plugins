@@ -25,11 +25,17 @@ type KeyframesHelperGroup = {
 	universalDeclarations: Array<Declaration>,
 };
 
-function hasSupportsAncestor(atRule: AtRule): boolean {
+function hasSupportsAncestor(atRule: AtRule, conditions: Array<string>): boolean {
+	const conditionSet = new Set(conditions);
+	const andParameters = conditions.join(' and ');
+	const orParameters = conditions.join(' or ');
 	let parent: typeof atRule.parent | Document = atRule.parent;
 	while (parent) {
 		if (parent.type === 'atrule' && IS_SUPPORTS_REGEX.test(parent.name)) {
-			return true;
+			const parameters = parent.params.trim();
+			if (conditionSet.has(parameters) || parameters === andParameters || parameters === orParameters) {
+				return true;
+			}
 		}
 		parent = parent.parent;
 	}
@@ -169,23 +175,36 @@ function transformWithHelpers(
 		detailsByDeclaration.set(detail.declaration, detail);
 	}
 
+	const helperAtRule = atRule.clone();
 	const helperGroups = new Map<string, KeyframesHelperGroup>();
 	const keyframesHash = stringHash(atRule.toString());
 	let helperIndex = 0;
 
-	for (const child of atRule.nodes || []) {
+	const originalChildren = atRule.nodes || [];
+	const helperChildren = helperAtRule.nodes || [];
+	for (let childIndex = 0; childIndex < originalChildren.length; childIndex++) {
+		const child = originalChildren[childIndex];
 		if (child.type !== 'rule') {
 			continue;
 		}
 
+		const helperChild = helperChildren[childIndex];
+		if (!helperChild || helperChild.type !== 'rule') {
+			continue;
+		}
+
 		const effectiveValues = new Map<string, string>();
-		for (const declaration of child.nodes || []) {
+		const childNodes = child.nodes || [];
+		const helperChildNodes = helperChild.nodes || [];
+		for (let nodeIndex = 0; nodeIndex < childNodes.length; nodeIndex++) {
+			const declaration = childNodes[nodeIndex];
 			if (declaration.type !== 'decl') {
 				continue;
 			}
 
 			const detail = detailsByDeclaration.get(declaration);
-			if (!detail) {
+			const helperDeclarationNode = helperChildNodes[nodeIndex];
+			if (!detail || !helperDeclarationNode || helperDeclarationNode.type !== 'decl') {
 				continue;
 			}
 
@@ -195,9 +214,9 @@ function transformWithHelpers(
 				continue;
 			}
 
-			const originalValue = declaration.value;
+			const originalValue = helperDeclarationNode.value;
 			const helperName = `--csstools-keyframes-${keyframesHash}-${helperIndex++}`;
-			const helperDeclaration = declaration.clone({
+			const helperDeclaration = helperDeclarationNode.clone({
 				important: false,
 				prop: helperName,
 				value: originalValue,
@@ -221,14 +240,20 @@ function transformWithHelpers(
 
 			const previousExpression = effectiveValues.get(propertyName);
 			const expression = previousExpression === undefined ? `var(${helperName})` : `var(${helperName}, ${previousExpression})`;
-			declaration.value = expression;
-			declaration.raws.value = undefined;
+			helperDeclarationNode.value = expression;
+			helperDeclarationNode.raws.value = undefined;
 			effectiveValues.set(propertyName, expression);
 		}
 	}
 
 	if (!helperGroups.size) {
 		return;
+	}
+
+	for (const detail of data.details) {
+		if (detail.conditionIndex !== undefined) {
+			detail.declaration.remove();
+		}
 	}
 
 	const helperRules: Array<AtRule> = [];
@@ -274,15 +299,23 @@ function transformWithHelpers(
 	}
 
 	atRule.before(helperRules);
+
+	const keyframesSupportsRule = postcss.atRule({
+		name: 'supports',
+		params: data.conditions.join(' or '),
+		source: atRule.source,
+	});
+	keyframesSupportsRule.append(helperAtRule);
+	atRule.after(keyframesSupportsRule);
 }
 
 export function transformKeyframes(atRule: AtRule, postcss: Postcss): void {
-	if (hasSupportsAncestor(atRule)) {
+	const data = collectKeyframesData(atRule);
+	if (!data.conditions.length) {
 		return;
 	}
 
-	const data = collectKeyframesData(atRule);
-	if (!data.conditions.length) {
+	if (hasSupportsAncestor(atRule, data.conditions)) {
 		return;
 	}
 

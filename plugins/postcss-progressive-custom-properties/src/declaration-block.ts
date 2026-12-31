@@ -1,5 +1,5 @@
 import type { AtRule, ChildNode, Declaration, Helpers, Rule } from 'postcss';
-import { IS_FUNCTION_REGEX, IS_PROPERTY_REGEX } from './at-rule-names';
+import { IS_DESCRIPTOR_RULE_REGEX, IS_FUNCTION_REGEX, IS_PROPERTY_REGEX } from './at-rule-names';
 import { conditionsForDeclaration, normalizedPropertyName } from './declaration-conditions';
 import { addTargets, createTargetSummary, propertyTargets, targetsOverlapSummary, type PropertyTargets, type TargetSummary } from './property-targets';
 import { hasOrderSensitiveNestedNodes } from './nested-content';
@@ -127,7 +127,7 @@ function createGroupedSupportsRule(
 	const innerContainer = container.clone();
 	innerContainer.removeAll();
 
-	if (container.type === 'atrule' && IS_PROPERTY_REGEX.test(container.name)) {
+	if (container.type === 'atrule' && IS_DESCRIPTOR_RULE_REGEX.test(container.name)) {
 		const groupProperties = new Set<string>();
 		for (const declaration of group.content) {
 			groupProperties.add(normalizedPropertyName(declaration));

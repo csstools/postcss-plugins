@@ -145,6 +145,13 @@
 	color: blue;
 }
 
+/* Legacy comma-separated hsl with alpha must only apply when the four-argument form is supported. */
+.hsl-comma-alpha {
+	--color: red;
+	--color: hsl(0, 0%, 0%, 0.5);
+	color: var(--color);
+}
+
 /* Keyframes preserve later declarations and independent support conditions without duplicating the whole rule. */
 @keyframes later-plain-declaration {
 	to {
@@ -207,4 +214,65 @@
 	result: red;
 	result: rgb(87 107 149 / var(--opacity));
 	result: blue;
+}
+
+/* Case-insensitive CSS syntax. */
+.case-insensitive-syntax {
+	--color: red;
+	--color: OKLCH(0.96 0.08 58);
+	--inline-size: 1px;
+	--inline-size: 2VI;
+	content: "fallback";
+	CONTENT: "enhanced" / var(--alt);
+}
+
+/* Comments inside function values. */
+.comments-in-values {
+	--color: red;
+	--color: oklch(0.96/**/0.08 58);
+	--mix: red;
+	--mix: color-mix(in/**/lch, red/**/50%, blue);
+	--rgb: red;
+	--rgb: rgb(1/**/ 2 3 / 0.5);
+}
+
+/* Keyframes inside unrelated and matching @supports rules. */
+@supports (display: grid) {
+	@keyframes unrelated-supports {
+		to {
+			--color: red;
+			--color: oklch(0.96 0.08 58);
+		}
+	}
+}
+
+@supports (color: oklab(0% 0 0)) {
+	@keyframes matching-supports {
+		to {
+			--color: red;
+			--color: oklch(0.96 0.08 58);
+		}
+	}
+}
+
+/* Prefixed keyframes. */
+@-webkit-keyframes prefixed-keyframes {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+	}
+}
+
+/* Descriptor at-rules keep required descriptors. */
+@font-face {
+	font-family: TestFont;
+	font-weight: 400;
+	src: url("a.woff2");
+	src: image(var(--font));
+}
+
+@counter-style test-counter {
+	system: cyclic;
+	symbols: "a";
+	symbols: image(var(--symbol));
 }
