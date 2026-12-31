@@ -1,0 +1,46 @@
+/* Regression: a later declaration in a nested conditional rule must match its source order relative to the enhancement. */
+.nested-media-override {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity));
+	@media (min-width: 500px) {
+		color: blue;
+	}
+}
+
+/* Regression: a later declaration in a nested style rule must match its source order relative to the enhancement. */
+.nested-style-rule-override {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	& {
+		--color: blue;
+	}
+}
+
+/* Regression: wrapped nesting selectors that match the same element keep source order. */
+.nested-is-selector-override {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	:is(&) {
+		--color: blue;
+	}
+}
+
+/* Regression: wrapped nesting selectors with a leading ancestor selector keep source order. */
+.nested-where-ancestor-override {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	:where(.dark) & {
+		--color: blue;
+	}
+}
+
+/* Nested conditional rules with the same property before the enhancement keep their source order. */
+.nested-media-before-enhancement {
+	--opacity: 0.5;
+	color: red;
+	@media (min-width: 500px) {
+		color: blue;
+	}
+	color: rgb(87 107 149 / var(--opacity));
+}

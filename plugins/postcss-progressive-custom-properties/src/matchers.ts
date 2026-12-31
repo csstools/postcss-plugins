@@ -2691,7 +2691,7 @@ export const matchers = [
 		]
 	},
 	{
-		"supports": "hsl(0, 0%, 0%)",
+		"supports": "hsl(0, 0%, 0%, 0)",
 		"property": "color",
 		"sniff": "hsl(",
 		"matchers": [

@@ -1,5 +1,9 @@
 # Changes to CSS Syntax Patches For CSSTree
 
+### Unreleased (patch)
+
+- Update `@webref/css` to [`v8.8.4`](https://github.com/w3c/webref/releases/tag/%40webref%2Fcss%408.8.4)
+
 ### 1.1.17
 
 _November 17, 2026_

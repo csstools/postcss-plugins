@@ -91,6 +91,7 @@ postcssAlphaFunction({ preserve: true })
 }
 
 @supports (color: alpha(from red / 1)) and (color: rgb(0 0 0 / 0)) {
+
 :root {
 	--a-color: alpha(from rgb(2 1 0 / var(--a)) / calc(alpha / 2));
 }

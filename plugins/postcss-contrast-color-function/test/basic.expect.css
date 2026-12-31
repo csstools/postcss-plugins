@@ -60,10 +60,9 @@
 
 @function --b() {
 	--a: rgb(255, 255, 255);
+	@supports (color: contrast-color(red)) {
+	--a: contrast-color(green);
+	}
 
 	result: var(--a);
-
-@supports (color: contrast-color(red)) {
-	--a: contrast-color(green);
-}
 }

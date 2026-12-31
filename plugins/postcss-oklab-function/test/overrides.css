@@ -1,0 +1,11 @@
+.plain-after-conditional {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: blue;
+}
+
+.plain-important-after-conditional {
+	--color: red;
+	--color: oklch(0.96 0.08 58) !important;
+	--color: blue !important;
+}

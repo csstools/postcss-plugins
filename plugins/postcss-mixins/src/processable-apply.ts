@@ -12,7 +12,6 @@ export type ProcessableApply = {
 };
 
 export const IS_NESTING_GROUP_RULE_REGEX = /^(container|layer|media|scope|starting-style|supports)$/i;
-const IS_CSS_WIDE_KEYWORD_REGEX = /^(inherit|initial|unset|revert|revert-layer)$/i;
 const IS_KEYFRAMES_REGEX = /^keyframes$/i;
 
 export function processableApplyRule(atRule: AtRule): false | ProcessableApply {
@@ -25,7 +24,7 @@ export function processableApplyRule(atRule: AtRule): false | ProcessableApply {
 }
 
 /** The name and arguments of an `@apply` rule, without checking the applying context. */
-export function processableApplyPrelude(atRule: AtRule): false | ProcessableApply {
+function processableApplyPrelude(atRule: AtRule): false | ProcessableApply {
 	if (!atRule.params) {
 		return false;
 	}
@@ -58,24 +57,6 @@ export function processableApplyPrelude(atRule: AtRule): false | ProcessableAppl
 		name,
 		arguments: args,
 	};
-}
-
-/**
- * Whether an argument is a CSS-wide keyword.
- *
- * Browsers substitute these keywords into the property that uses the parameter,
- * while the specification resolves them in the argument phase.
- * https://drafts.csswg.org/css-mixins-1/#arg-cascade
- */
-export function hasCSSWideKeywordArgument(apply: ProcessableApply): boolean {
-	return apply.arguments.some(isCSSWideKeyword);
-}
-
-/** Whether a value is a single CSS-wide keyword ident, ignoring comments and whitespace. */
-function isCSSWideKeyword(value: string): boolean {
-	const tokens = preludeTokens(value);
-
-	return tokens.length === 1 && isTokenIdent(tokens[0]) && IS_CSS_WIDE_KEYWORD_REGEX.test(tokens[0][4].value);
 }
 
 /**

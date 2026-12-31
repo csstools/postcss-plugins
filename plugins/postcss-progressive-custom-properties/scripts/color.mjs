@@ -51,7 +51,7 @@ export const colorMatchers = [
 
 export const hslMatchers = [
 	{
-		'supports': 'hsl(0, 0%, 0%)',
+		'supports': 'hsl(0, 0%, 0%, 0)',
 		'property': 'color',
 		'sniff': 'hsl(',
 		'matchers': [

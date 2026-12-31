@@ -1,5 +1,9 @@
 # Changes to PostCSS Mixins
 
+### Unreleased (patch)
+
+- Resolve CSS-wide keyword arguments in the argument phase
+
 ### 1.2.0
 
 _November 17, 2026_

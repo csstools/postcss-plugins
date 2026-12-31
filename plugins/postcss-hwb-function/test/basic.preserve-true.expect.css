@@ -17,10 +17,7 @@
 	color-8: hwb(0 60% 40%);
 	color-9: hwb(none 60% 40%);
 	color-10: rgba(153, 153, 153, var(--alpha));
-}
-
-@supports (color: hwb(0 0% 0%)) {
-.test-hwb {
+}@supports (color: hwb(0 0% 0%)) {.test-hwb {
 	color-10: hwb(0 60% 40% / var(--alpha));
 }
 }
@@ -45,6 +42,7 @@ to-clone {
 }
 
 @supports (color: hwb(0 0% 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: hwb(50deg 20% 30%);
@@ -69,18 +67,16 @@ to-clone {
 
 @function --a() {
 	result: rgba(153, 153, 153, var(--alpha));
-
-@supports (color: hwb(0 0% 0%)) {
+	@supports (color: hwb(0 0% 0%)) {
 	result: hwb(0 60% 40% / var(--alpha));
-}
+	}
 }
 
 @function --b() {
 	--a: rgba(153, 153, 153, var(--alpha));
+	@supports (color: hwb(0 0% 0%)) {
+	--a: hwb(0 60% 40% / var(--alpha));
+	}
 
 	result: var(--a);
-
-@supports (color: hwb(0 0% 0%)) {
-	--a: hwb(0 60% 40% / var(--alpha));
-}
 }

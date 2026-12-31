@@ -12,10 +12,7 @@
 	color-6: rgba(178, 34, 34, var(--alpha-50));
 	color-7: rgba(178, 34, 34, 0.5);
 	color-7: rgb(178 34 34 / calc(1 / 2));
-}
-
-@supports (color: rgb(0 0 0 / 0)) {
-.test-rgb {
+}@supports (color: rgb(0 0 0 / 0)) {.test-rgb {
 	color-6: rgb(178 34 34 / var(--alpha-50));
 }
 }
@@ -33,6 +30,7 @@
 }
 
 @supports (color: rgba(0 0 0 / 0)) {
+
 .test-rgba {
 	color-4: rgba(178 34 34 / VaR(--alpha-50));
 }
@@ -78,6 +76,7 @@
 }
 
 @supports (color: hsl(0 0% 0% / 0)) {
+
 .test-hsl {
 	color-12: hsl(3.14159rad 100% 50 / var(--alpha-50));
 }
@@ -100,6 +99,7 @@
 }
 
 @supports (color: hsla(0 0% 0% / 0)) {
+
 .test-hsla {
 	color-6: hsla(120 100% 50% / var(--alpha-50));
 }
@@ -180,6 +180,7 @@ to-clone {
 }
 
 @supports (color: rgb(0 0 0 / 0)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: rgb(255 0 0);
@@ -204,20 +205,18 @@ to-clone {
 
 @function --a() {
 	result: rgba(255, 0, 0, var(--alpha-50));
-
-@supports (color: rgb(0 0 0 / 0)) {
+	@supports (color: rgb(0 0 0 / 0)) {
 	result: rgb(255 0 0 / var(--alpha-50));
-}
+	}
 }
 
 @function --b() {
 	--a: rgba(255, 0, 0, var(--alpha-50));
+	@supports (color: rgb(0 0 0 / 0)) {
+	--a: rgb(255 0 0 / var(--alpha-50));
+	}
 
 	result: var(--a);
-
-@supports (color: rgb(0 0 0 / 0)) {
-	--a: rgb(255 0 0 / var(--alpha-50));
-}
 }
 
 .out-of-range-modern {

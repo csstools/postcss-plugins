@@ -36,19 +36,23 @@ export function matches(a: MatcherNode, b: MatcherNode): boolean {
 			let ia = i;
 			let ib = i;
 
-			while (a.nodes[ia] && a.nodes[ia].type === 'space') {
+			while (a.nodes[ia] && isSpaceOrComment(a.nodes[ia])) {
 				ia++;
 			}
 
-			while (b.nodes[ib] && b.nodes[ib].type === 'space') {
+			while (b.nodes[ib] && isSpaceOrComment(b.nodes[ib])) {
 				ib++;
 			}
 
-			if (!!a.nodes[ia] !== !!b.nodes[ib]) {
-				return false;
+			if (!a.nodes[ia] || !b.nodes[ib]) {
+				if (a.nodes[ia] || b.nodes[ib]) {
+					return false;
+				}
+
+				continue;
 			}
 
-			if (a.nodes[ia].anyRemainingArguments && b.nodes[ib]) {
+			if (a.nodes[ia].anyRemainingArguments) {
 				return true;
 			}
 
@@ -65,6 +69,10 @@ export function matches(a: MatcherNode, b: MatcherNode): boolean {
 	return true;
 }
 
+function isSpaceOrComment(node: MatcherNode): boolean {
+	return node.type === 'space' || node.type === 'comment';
+}
+
 function doesNotMatchValue(a: MatcherNode, b: MatcherNode): boolean {
 	if (
 		a.type === 'space' && b.type === 'space' &&
@@ -74,7 +82,7 @@ function doesNotMatchValue(a: MatcherNode, b: MatcherNode): boolean {
 	}
 
 	if (a.dimension && b.dimension) {
-		return a.dimension.unit !== b.dimension.unit;
+		return a.dimension.unit?.toLowerCase() !== b.dimension.unit?.toLowerCase();
 	}
 
 	if (a.type === 'string') {

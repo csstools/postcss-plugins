@@ -35,6 +35,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: rgb(0 0 0 / 0)) {
+
 .test-rgb {
 	color-2: alpha(from rgb(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -47,6 +48,7 @@
 }
 
 @supports (color: alpha(from red / 1)) {
+
 .test-rgba {
 	color-2: alpha(from rgba(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -59,6 +61,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: hsl(0 0% 0% / 0)) {
+
 .test-hsl {
 	color-2: alpha(from hsl(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -71,6 +74,7 @@
 }
 
 @supports (color: alpha(from red / 1)) {
+
 .test-hsla {
 	color-2: alpha(from hsla(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -83,6 +87,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: hwb(0 0% 0%)) {
+
 .test-hwb {
 	color-2: alpha(from hwb(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -95,6 +100,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: lab(0% 0 0%)) {
+
 .test-lch {
 	color-2: alpha(from lch(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -107,6 +113,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: oklab(0% 0 0%)) {
+
 .test-oklch {
 	color-2: alpha(from oklch(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -119,6 +126,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: lab(0% 0 0%)) {
+
 .test-lab {
 	color-2: alpha(from lab(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -131,6 +139,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: oklab(0% 0 0%)) {
+
 .test-oklab {
 	color-2: alpha(from oklab(var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -146,12 +155,14 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: color(display-p3 0 0 0%)) {
+
 .test-color {
 	color-2: alpha(from color(srgb var(--foo) 1 0) / calc(alpha / 2));
 }
 }
 
 @supports (color: alpha(from red / 1)) and (color: color(xyz 0 0 0%)) {
+
 .test-color {
 	color-4: alpha(from color(xyz var(--foo) 1 0) / calc(alpha / 2));
 }
@@ -168,6 +179,7 @@
 }
 
 @supports (color: alpha(from red / 1)) and (color: oklab(0% 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: alpha(from oklch(2 1 0) / calc(alpha / 2));
@@ -197,10 +209,9 @@
 
 @function --b() {
 	--a: rgb(from red r g b / 0.5);
+	@supports (color: alpha(from red / 1)) {
+	--a: alpha(from red / 0.5);
+	}
 
 	result: var(--a);
-
-@supports (color: alpha(from red / 1)) {
-	--a: alpha(from red / 0.5);
-}
 }

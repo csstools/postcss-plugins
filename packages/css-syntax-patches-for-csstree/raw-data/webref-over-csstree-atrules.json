@@ -67,6 +67,22 @@
 			"comment": ""
 		}
 	},
+	"environment-map": {
+		"descriptors": {
+			"format": {
+				"type": "added",
+				"syntax-b": "",
+				"syntax-a": "equirectangular | cube",
+				"comment": ""
+			},
+			"src": {
+				"type": "added",
+				"syntax-b": "",
+				"syntax-a": "<image>{1,6}",
+				"comment": ""
+			}
+		}
+	},
 	"font-face": {
 		"descriptors": {
 			"ascent-override": {

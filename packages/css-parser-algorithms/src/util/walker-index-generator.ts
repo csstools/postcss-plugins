@@ -1,3 +1,8 @@
+// Replacing component values mutates the list and causes the walker to slice the reference list on every mutation.
+// This is quadratic in the number of component values.
+// Bound the number of component values in a single list to keep worst case work small.
+const MAX_COMPONENT_VALUES = 1_000;
+
 /**
  * Generate a function that finds the next element that should be visited when walking an AST.
  * Rules :
@@ -17,8 +22,8 @@ export function walkerIndexGenerator<T>(initialList: Array<T>): (list: Array<T>,
 	// element is still at the same position, the next element is simply the
 	// next index. This avoids the expensive `indexOf`/`slice` bookkeeping for
 	// the common case where a callback does not mutate the list.
-	let previousList: Array<T> | undefined = undefined;
-	let previousLength = -1;
+	let previousList: Array<T> = initialList;
+	let previousLength = initialList.length;
 
 	return (list: Array<T>, child: T, index: number): number => {
 		if (
@@ -26,35 +31,28 @@ export function walkerIndexGenerator<T>(initialList: Array<T>): (list: Array<T>,
 			list.length === previousLength &&
 			list[index] === child
 		) {
-			previousLength = list.length;
-
 			const nextIndex = index + 1;
 
 			return nextIndex < list.length ? nextIndex : -1;
 		}
 
 		// 2. Lookup the index of the original element in the original list.
-		const originalElementIndex = reference.indexOf(child);
+		const originalElementIndex = reference[index] === child ? index : reference.indexOf(child);
 		let nextIndex = -1;
 		// 3. Iterate over the original list from the index of the current element.
 		for (let refIndex = originalElementIndex; refIndex < reference.length; refIndex++) {
 			// 4. Lookup the index of a potential next element in the new list.
-			nextIndex = list.indexOf(reference[refIndex]);
+			nextIndex = list.indexOf(reference[refIndex], index);
 
 			// 5. If the potential next element is not in the new list, continue.
 			if (nextIndex === -1) {
 				continue;
 			}
 
-			// 6. If the potential next element appears before the current index, continue.
-			if (nextIndex < index) {
-				continue;
-			}
-
 			break;
 		}
 
-		// 7. If the next element is not in the list, return -1.
+		// 6. If the next element is not in the list, return -1.
 		if (nextIndex === -1) {
 			previousList = list;
 			previousLength = list.length;
@@ -62,7 +60,7 @@ export function walkerIndexGenerator<T>(initialList: Array<T>): (list: Array<T>,
 			return -1;
 		}
 
-		// 8. If the next element is the current element, increment the found index.
+		// 7. If the next element is the current element, increment the found index.
 		if (nextIndex === index && child === list[index]) {
 			nextIndex++;
 			if (nextIndex >= list.length) {
@@ -73,12 +71,16 @@ export function walkerIndexGenerator<T>(initialList: Array<T>): (list: Array<T>,
 			}
 		}
 
-		// 9. Update the reference list so that it reflects the current list.
+		if (index >= MAX_COMPONENT_VALUES) {
+			throw new Error(`Maximum number of component values in a list (${MAX_COMPONENT_VALUES}) exceeded, reduce the complexity of your stylesheet.`);
+		}
+
+		// 8. Update the reference list so that it reflects the current list.
 		reference = list.slice();
 		previousList = list;
 		previousLength = list.length;
 
-		// 10. Return the next index.
+		// 9. Return the next index.
 		return nextIndex;
 	};
 }

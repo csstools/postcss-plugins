@@ -7,10 +7,7 @@
 
 	--point-five: 0.5;
 	--firebrick-var: oklch(40% var(--point-five) 0.1324 / var(--opacity-50));
-}
-
-@supports (color: oklab(0% 0 0%)) {
-:root {
+}@supports (color: oklab(0% 0 0%)) {:root {
 	--firebrick: oklab(40% 0.4 0.039);
 	--firebrick-a50: oklch(40% 0.4 0.039 / 50%);
 	--firebrick-a50-var: oklch(40% 0.4 0.039 / var(--opacity-50));
@@ -22,7 +19,10 @@
 	--firebrick: rgba(255, 155, 186, 0.5);
 }
 
+
 @supports (color: oklab(0% 0 0%)) {
+
+
 :root {
 	--firebrick: oklch(80% 0.4 0.039 / 50%);
 }

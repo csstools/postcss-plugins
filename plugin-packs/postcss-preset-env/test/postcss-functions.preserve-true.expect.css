@@ -24,6 +24,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .color-function {
 	--_csstools-cf-h7k22i-0-result: color(display-p3 0.1 0.1 0.1);
 }
@@ -31,12 +32,11 @@
 
 @function --color-function-var() {
 	--local: rgb(26, 26, 26);
+	@supports (color: color(display-p3 0 0 0%)) {
+	--local: color(display-p3 0.1 0.1 0.1);
+	}
 
 	result: var(--local);
-
-@supports (color: color(display-p3 0 0 0%)) {
-	--local: color(display-p3 0.1 0.1 0.1);
-}
 }
 
 .color-function-var {
@@ -50,6 +50,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .color-function-var {
 	--_csstools-cf-h7k22i-3-local-local: color(display-p3 0.1 0.1 0.1);
 }
@@ -69,6 +70,7 @@
 }
 
 @supports (color: lab(0% 0 0%)) {
+
 .lab-function {
 	--_csstools-cf-h7k22i-4-result: lab(40% 56.6 39);
 }
@@ -76,12 +78,11 @@
 
 @function --lab-function-var() {
 	--local: rgb(179, 35, 35);
+	@supports (color: lab(0% 0 0%)) {
+	--local: lab(40% 56.6 39);
+	}
 
 	result: var(--local);
-
-@supports (color: lab(0% 0 0%)) {
-	--local: lab(40% 56.6 39);
-}
 }
 
 .lab-function-var {
@@ -95,6 +96,7 @@
 }
 
 @supports (color: lab(0% 0 0%)) {
+
 .lab-function-var {
 	--_csstools-cf-h7k22i-7-local-local: lab(40% 56.6 39);
 }
@@ -114,6 +116,7 @@
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .oklab-function {
 	--_csstools-cf-h7k22i-8-result: oklch(60% 0.150 0);
 }
@@ -121,12 +124,11 @@
 
 @function --oklab-function-var() {
 	--local: rgb(197, 84, 124);
+	@supports (color: oklab(0% 0 0%)) {
+	--local: oklch(60% 0.150 0);
+	}
 
 	result: var(--local);
-
-@supports (color: oklab(0% 0 0%)) {
-	--local: oklch(60% 0.150 0);
-}
 }
 
 .oklab-function-var {
@@ -140,6 +142,7 @@
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .oklab-function-var {
 	--_csstools-cf-h7k22i-b-local-local: oklch(60% 0.150 0);
 }
@@ -147,10 +150,9 @@
 
 @function --hwb-function() {
 	result: rgba(153, 153, 153, var(--alpha));
-
-@supports (color: hwb(0 0% 0%)) {
+	@supports (color: hwb(0 0% 0%)) {
 	result: hwb(0 60% 40% / var(--alpha));
-}
+	}
 }
 
 .hwb-function {
@@ -160,6 +162,7 @@
 }
 
 @supports (color: hwb(0 0% 0%)) {
+
 .hwb-function {
 	--_csstools-cf-h7k22i-c-result: hwb(0 60% 40% / var(--alpha));
 }
@@ -167,12 +170,11 @@
 
 @function --hwb-function-var() {
 	--local: rgba(153, 153, 153, var(--alpha));
+	@supports (color: hwb(0 0% 0%)) {
+	--local: hwb(0 60% 40% / var(--alpha));
+	}
 
 	result: var(--local);
-
-@supports (color: hwb(0 0% 0%)) {
-	--local: hwb(0 60% 40% / var(--alpha));
-}
 }
 
 .hwb-function-var {
@@ -184,6 +186,7 @@
 }
 
 @supports (color: hwb(0 0% 0%)) {
+
 .hwb-function-var {
 	--_csstools-cf-h7k22i-f-local-local: hwb(0 60% 40% / var(--alpha));
 }
@@ -191,10 +194,9 @@
 
 @function --color-functional-notation() {
 	result: rgba(255, 0, 0, var(--alpha-50));
-
-@supports (color: rgb(0 0 0 / 0)) {
+	@supports (color: rgb(0 0 0 / 0)) {
 	result: rgb(255 0 0 / var(--alpha-50));
-}
+	}
 }
 
 .color-functional-notation {
@@ -204,6 +206,7 @@
 }
 
 @supports (color: rgb(0 0 0 / 0)) {
+
 .color-functional-notation {
 	--_csstools-cf-h7k22i-g-result: rgb(255 0 0 / var(--alpha-50));
 }
@@ -211,12 +214,11 @@
 
 @function --color-functional-notation-var() {
 	--local: rgba(255, 0, 0, var(--alpha-50));
+	@supports (color: rgb(0 0 0 / 0)) {
+	--local: rgb(255 0 0 / var(--alpha-50));
+	}
 
 	result: var(--local);
-
-@supports (color: rgb(0 0 0 / 0)) {
-	--local: rgb(255 0 0 / var(--alpha-50));
-}
 }
 
 .color-functional-notation-var {
@@ -228,6 +230,7 @@
 }
 
 @supports (color: rgb(0 0 0 / 0)) {
+
 .color-functional-notation-var {
 	--_csstools-cf-h7k22i-j-local-local: rgb(255 0 0 / var(--alpha-50));
 }
@@ -247,6 +250,7 @@
 }
 
 @supports (color: color-mix(in lch, red, blue)) {
+
 .color-mix-function {
 	--_csstools-cf-h7k22i-k-result: color-mix(in lch, purple 50%, plum 50%);
 }
@@ -254,12 +258,11 @@
 
 @function --color-mix-function-var() {
 	--local: rgb(175, 92, 174);
+	@supports (color: color-mix(in lch, red, blue)) {
+	--local: color-mix(in lch, purple 50%, plum 50%);
+	}
 
 	result: var(--local);
-
-@supports (color: color-mix(in lch, red, blue)) {
-	--local: color-mix(in lch, purple 50%, plum 50%);
-}
 }
 
 .color-mix-function-var {
@@ -273,6 +276,7 @@
 }
 
 @supports (color: color-mix(in lch, red, blue)) {
+
 .color-mix-function-var {
 	--_csstools-cf-h7k22i-n-local-local: color-mix(in lch, purple 50%, plum 50%);
 }
@@ -292,6 +296,7 @@
 }
 
 @supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 .relative-color-syntax {
 	--_csstools-cf-h7k22i-o-result: rgb(from blue r g b);
 }
@@ -299,12 +304,11 @@
 
 @function --relative-color-syntax-var() {
 	--local: rgb(0, 0, 255);
+	@supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+	--local: rgb(from blue r g b);
+	}
 
 	result: var(--local);
-
-@supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
-	--local: rgb(from blue r g b);
-}
 }
 
 .relative-color-syntax-var {
@@ -318,6 +322,7 @@
 }
 
 @supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 .relative-color-syntax-var {
 	--_csstools-cf-h7k22i-r-local-local: rgb(from blue r g b);
 }
@@ -341,6 +346,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .double-position-gradients {
 	--_csstools-cf-h7k22i-s-result: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }
@@ -348,12 +354,11 @@
 
 @function --double-position-gradients-var() {
 	--local: linear-gradient(90deg, black 25%,black 50%, blue 50%, blue 75%);
+	@supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+	--local: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
+	}
 
 	result: var(--local);
-
-@supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
-	--local: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
-}
 }
 
 .double-position-gradients-var {
@@ -371,6 +376,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .double-position-gradients-var {
 	--_csstools-cf-h7k22i-v-local-local: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }
@@ -394,6 +400,7 @@
 }
 
 @supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 .gradients-interpolation-method {
 	--_csstools-cf-h7k22i-w-result: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
 }
@@ -401,12 +408,11 @@
 
 @function --gradients-interpolation-method-var() {
 	--local: linear-gradient(90deg, rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 255) 50%, rgb(0, 0, 255) 75%);
+	@supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+	--local: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
+	}
 
 	result: var(--local);
-
-@supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
-	--local: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
-}
 }
 
 .gradients-interpolation-method-var {
@@ -424,6 +430,7 @@
 }
 
 @supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 .gradients-interpolation-method-var {
 	--_csstools-cf-h7k22i-z-local-local: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
 }
@@ -445,6 +452,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 .image-function {
 	--_csstools-cf-h7k22i-10-result: image(red);
 }
@@ -452,12 +460,11 @@
 
 @function --image-function-var() {
 	--local: linear-gradient(red,red);
+	@supports (background-image: image(red)) {
+	--local: image(red);
+	}
 
 	result: var(--local);
-
-@supports (background-image: image(red)) {
-	--local: image(red);
-}
 }
 
 .image-function-var {
@@ -473,6 +480,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 .image-function-var {
 	--_csstools-cf-h7k22i-13-local-local: image(red);
 }
@@ -546,6 +554,7 @@
 }
 
 @supports (font-size: 1ic) {
+
 .ic-unit {
 	--_csstools-cf-h7k22i-18-result: 2ic;
 }
@@ -553,12 +562,11 @@
 
 @function --ic-unit-var() {
 	--local: 2em;
+	@supports (font-size: 1ic) {
+	--local: 2ic;
+	}
 
 	result: var(--local);
-
-@supports (font-size: 1ic) {
-	--local: 2ic;
-}
 }
 
 .ic-unit-var {
@@ -572,6 +580,7 @@
 }
 
 @supports (font-size: 1ic) {
+
 .ic-unit-var {
 	--_csstools-cf-h7k22i-1b-local-local: 2ic;
 }
@@ -591,6 +600,7 @@
 }
 
 @supports (width: 1vi) {
+
 .logical-viewport-units {
 	--_csstools-cf-h7k22i-1c-result: 2vi;
 }
@@ -598,12 +608,11 @@
 
 @function --logical-viewport-units-var() {
 	--local: 2vw;
+	@supports (width: 1vi) {
+	--local: 2vi;
+	}
 
 	result: var(--local);
-
-@supports (width: 1vi) {
-	--local: 2vi;
-}
 }
 
 .logical-viewport-units-var {
@@ -617,6 +626,7 @@
 }
 
 @supports (width: 1vi) {
+
 .logical-viewport-units-var {
 	--_csstools-cf-h7k22i-1f-local-local: 2vi;
 }

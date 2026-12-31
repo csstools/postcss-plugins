@@ -1,0 +1,71 @@
+@media (aspect-ratio > 0) {}
+
+@media (aspect-ratio > 0/1) {}
+
+@media (aspect-ratio > 0.0) {}
+
+@media (aspect-ratio >= 0) {}
+
+@media (aspect-ratio < 0) {}
+
+@media (aspect-ratio <= 0) {}
+
+@media (width > 0) {}
+
+@media (width > 0px) {}
+
+@media (width > 0em) {}
+
+@media (width > 0vw) {}
+
+@media (height > 0) {}
+
+@media (resolution > 0) {}
+
+@media (resolution > 0dpi) {}
+
+@media (resolution > 0dppx) {}
+
+@media (color > 0) {}
+
+@media (monochrome > 0) {}
+
+@media (horizontal-viewport-segments > 0) {}
+
+@media (vertical-viewport-segments > 0) {}
+
+@media not (aspect-ratio > 0) {}
+
+@media (width > 0vh) {}
+
+@media (width > 0vmin) {}
+
+@media (width > 0mm) {}
+
+@media (width > 0pt) {}
+
+@media (width > 0q) {}
+
+@media (width > 0ch) {}
+
+@media (width > 0ex) {}
+
+@media (height > 0vh) {}
+
+@media (height > 0vmin) {}
+
+@media (height > 0mm) {}
+
+@media (device-width > 0mm) {}
+
+@media (resolution > 0dpcm) {}
+
+@media (resolution > 0x) {}
+
+@media (aspect-ratio > 0px) {}
+
+@media (width > 0dpi) {}
+
+@media (resolution > 0px) {}
+
+@media (color > 0px) {}

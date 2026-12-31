@@ -59,8 +59,14 @@ postcssTape(plugin)({
 	'unknown-feature': {
 		message: 'unknown feature',
 	},
+	'viewport-segments': {
+		message: 'viewport segments are not transformed',
+	},
 	'width-height': {
 		message: 'width/height feature',
+	},
+	'zero': {
+		message: 'zero values',
 	},
 	'examples/example': {
 		message: 'minimal example',

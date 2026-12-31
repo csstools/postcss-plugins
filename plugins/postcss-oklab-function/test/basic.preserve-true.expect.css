@@ -131,12 +131,14 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .test-alpha-oklab {
 	color-4: color(display-p3 0.00015 0 0 / var(--foo));
 }
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .test-alpha-oklab {
 	color-4: oklab(1% 0.01 0.01 / var(--foo));
 }
@@ -157,12 +159,14 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .test-alpha-oklch {
 	color-4: color(display-p3 0.00009 0 0.00001 / var(--foo));
 }
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .test-alpha-oklch {
 	color-4: oklch(1% 0.01 0.01 / var(--foo));
 }
@@ -304,6 +308,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: color(display-p3 0.19244 0.58461 0.51559);
@@ -311,6 +316,7 @@
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: oklch(60% 0.1250 180);
@@ -321,6 +327,26 @@
 	to {
 		--foo: rgb(0, 149, 131);
 	}
+}
+
+@supports (color: color(display-p3 0 0 0%)) {
+
+@keyframes --foo {
+	to {
+		--foo: rgb(0, 149, 131);
+		--foo: color(display-p3 0.19244 0.58461 0.51559);
+	}
+}
+}
+
+@supports (color: oklab(0% 0 0%)) {
+
+@keyframes --foo {
+	to {
+		--foo: rgb(0, 149, 131);
+		--foo: oklch(60% 0.1250 180);
+	}
+}
 }
 
 @supports (color: color(display-p3 0 0 0%)) and (color: oklab(0% 0 0%)) {
@@ -341,10 +367,9 @@
 
 @function --b() {
 	--a: rgb(180, 6, 95);
+	@supports (color: oklab(0% 0 0%)) {
+	--a: oklch(50% 50% 0);
+	}
 
 	result: var(--a);
-
-@supports (color: oklab(0% 0 0%)) {
-	--a: oklch(50% 50% 0);
-}
 }

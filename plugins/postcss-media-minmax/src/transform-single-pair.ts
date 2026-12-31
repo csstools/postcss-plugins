@@ -19,7 +19,7 @@ const unitsForFeature: Record<string, string | undefined> = {
 	'resolution': 'dpi',
 };
 
-const integerFeatures: Record<string, string | boolean> = {
+const integerFeatures: Record<string, boolean> = {
 	'width': false,
 	'height': false,
 	'device-width': false,
@@ -29,7 +29,7 @@ const integerFeatures: Record<string, string | boolean> = {
 	'color': true,
 	'color-index': true,
 	'monochrome': true,
-	'resolution': 'dpi',
+	'resolution': false,
 };
 
 function featureNamePrefix(operator: MediaFeatureComparison): 'max-' | 'min-' | '' {
@@ -51,6 +51,102 @@ const power = {
 
 const step = .001; // smallest even number that won’t break complex queries (1in = 96px)
 const pixelStep = .02; // smallest step that will work in older Safari
+
+const lengthUnits = new Set([
+	'cap', 'ch', 'cm', 'cqb', 'cqh', 'cqi', 'cqmax', 'cqmin', 'cqw',
+	'dvb', 'dvh', 'dvi', 'dvmax', 'dvmin', 'dvw',
+	'em', 'ex', 'ic', 'in', 'lh',
+	'lvb', 'lvh', 'lvi', 'lvmax', 'lvmin', 'lvw',
+	'mm', 'pc', 'pt', 'px', 'q',
+	'rcap', 'rch', 'rem', 'rex', 'ric', 'rlh',
+	'svb', 'svh', 'svi', 'svmax', 'svmin', 'svw',
+	'vb', 'vh', 'vi', 'vmax', 'vmin', 'vw',
+]);
+
+const resolutionUnits = new Set(['dpcm', 'dpi', 'dppx', 'x']);
+
+function canonicalZeroUnit(featureUnit: string | undefined, unit: string): string | undefined {
+	const normalizedUnit = unit.toLowerCase();
+
+	if (featureUnit === 'px' && lengthUnits.has(normalizedUnit)) {
+		return 'px';
+	}
+
+	if (featureUnit === 'dpi' && resolutionUnits.has(normalizedUnit)) {
+		return 'dpi';
+	}
+}
+
+const ratioStep = .00001; // smallest step for ratios, while keeping scaled values as six digit integers
+const maxRatioComponent = 1000000; // keeps scaled values within the precision of older browsers
+
+function ratioComponentValue(componentValue: ComponentValue): number | undefined {
+	if (isTokenNode(componentValue) && isTokenNumber(componentValue.value)) {
+		return componentValue.value[4].value;
+	}
+
+	if (isFunctionNode(componentValue) && mathFunctionNames.has(componentValue.getName().toLowerCase())) {
+		const [[result]] = calcFromComponentValues([[componentValue]], { precision: 5, toCanonicalUnits: true });
+		if (result && isTokenNode(result) && isTokenNumber(result.value) && Number.isInteger(result.value[4].value)) {
+			return result.value[4].value;
+		}
+	}
+}
+
+function decimalScale(value: number): number {
+	for (let scale = 1; scale <= 1000000; scale *= 10) {
+		const scaled = value * scale;
+		if (Math.abs(scaled - Math.round(scaled)) < 1e-9) {
+			return scale;
+		}
+	}
+
+	return 1000000;
+}
+
+function scaledRatio(numerator: number, denominator: number, direction: number): { numerator: number; denominator: number } | undefined {
+	if (!Number.isFinite(numerator) || !Number.isFinite(denominator) || numerator < 0 || denominator <= 0) {
+		return;
+	}
+
+	const scale = Math.max(decimalScale(numerator), decimalScale(denominator));
+	const scaledNumerator = Math.round(numerator * scale);
+	const scaledDenominator = Math.round(denominator * scale);
+
+	if (
+		scaledNumerator < 0 ||
+		scaledDenominator <= 0 ||
+		Math.max(scaledNumerator, scaledDenominator) >= maxRatioComponent
+	) {
+		return;
+	}
+
+	const targetGap = Math.min(step / denominator, ratioStep);
+	const maxMultiplier = Math.floor((maxRatioComponent - 1) / Math.max(scaledNumerator, scaledDenominator));
+	const multiplier = Math.min(
+		Math.max(1, Math.ceil(1 / (scaledDenominator * targetGap))),
+		maxMultiplier,
+	);
+
+	if (multiplier < 1) {
+		return;
+	}
+
+	const scaled = {
+		numerator: scaledNumerator * multiplier + direction,
+		denominator: scaledDenominator * multiplier,
+	};
+
+	if (Math.abs(scaled.numerator) >= maxRatioComponent || scaled.denominator >= maxRatioComponent) {
+		return;
+	}
+
+	return scaled;
+}
+
+function numberToken(value: number): CSSToken {
+	return [TokenType.Number, value.toString(), -1, -1, { value, type: NumberType.Integer }];
+}
 
 export function transformSingleNameValuePair(name: string, operator: MediaFeatureComparison, value: MediaFeatureValue, nameBeforeValue: boolean): MediaFeature | undefined {
 	let tokensBefore: Array<CSSToken> = value.before;
@@ -105,14 +201,81 @@ export function transformSingleNameValuePair(name: string, operator: MediaFeatur
 			return;
 		}
 
+		const numeratorComponent = value.value[ratioValues[0]];
+		const denominatorComponent = value.value[ratioValues[1]];
+		const numeratorValue = ratioComponentValue(numeratorComponent);
+		const denominatorValue = ratioComponentValue(denominatorComponent);
+
+		if (typeof numeratorValue === 'undefined' || typeof denominatorValue === 'undefined') {
+			return;
+		}
+
+		if (denominatorValue > 0) {
+			const scaled = scaledRatio(numeratorValue, denominatorValue, power[operator]);
+			if (!scaled) {
+				return;
+			}
+
+			const ratioTokens: Array<CSSToken> = [];
+			value.value.forEach((componentValue, index) => {
+				if (index === ratioValues[0]) {
+					ratioTokens.push(numberToken(scaled.numerator));
+				} else if (index === ratioValues[1]) {
+					ratioTokens.push(numberToken(scaled.denominator));
+				} else {
+					ratioTokens.push(...componentValue.tokens());
+				}
+			});
+
+			return newMediaFeaturePlain(
+				featureNamePrefix(operator) + name,
+				...tokensBefore,
+				...ratioTokens,
+				...tokensAfter,
+			);
+		}
+
+		if (denominatorValue === 0) {
+			if (numeratorValue < 0) {
+				return;
+			}
+
+			return newMediaFeaturePlain(
+				featureNamePrefix(operator) + name,
+				...tokensBefore,
+				numberToken(numeratorValue === 0 ? power[operator] : 1),
+				...value.value.slice(ratioValues[0] + 1).flatMap(x => x.tokens()),
+				...tokensAfter,
+			);
+		}
+
+		// Keep the existing behavior for a negative denominator.
 		isRatio = true;
-		valueNode = value.value[ratioValues[0]];
+		valueNode = numeratorComponent;
 		valueRemainder = [
 			...value.value.slice(ratioValues[0] + 1).flatMap(x => x.tokens()),
 		];
 	} else {
 		valueNode = value.value;
 		valueRemainder = [];
+
+		if (name === 'aspect-ratio' || name === 'device-aspect-ratio') {
+			const numeratorValue = typeof valueNode === 'undefined' ? undefined : ratioComponentValue(valueNode);
+			const scaled = typeof numeratorValue === 'undefined' ? undefined : scaledRatio(numeratorValue, 1, power[operator]);
+
+			if (!scaled) {
+				return;
+			}
+
+			return newMediaFeaturePlain(
+				featureNamePrefix(operator) + name,
+				...tokensBefore,
+				numberToken(scaled.numerator),
+				[TokenType.Delim, '/', -1, -1, { value: '/' }],
+				numberToken(scaled.denominator),
+				...tokensAfter,
+			);
+		}
 	}
 
 	const featureUnit: string | undefined = unitsForFeature[name.toLowerCase()];
@@ -122,6 +285,18 @@ export function transformSingleNameValuePair(name: string, operator: MediaFeatur
 		const functionName = valueNode.getName().toLowerCase();
 		if (mathFunctionNames.has(functionName) || functionName === 'env') {
 			const [[result]] = calcFromComponentValues([[valueNode]], { precision: 5, toCanonicalUnits: true });
+
+			if (
+				result &&
+				isTokenNode(result) &&
+				isTokenNumber(result.value) &&
+				typeof featureUnit !== 'undefined' &&
+				featureUnit !== ''
+			) {
+				// A unit-less result is not valid for a dimension feature.
+				return;
+			}
+
 			if (
 				result &&
 				isTokenNode(result) &&
@@ -186,22 +361,37 @@ export function transformSingleNameValuePair(name: string, operator: MediaFeatur
 	let tokenValue: number;
 	let tokenUnit = '';
 
-	if (typeof featureUnit !== 'undefined' && isTokenNumber(token) && token[4].value === 0) {
-		// unit-less zero for dimension features:
-		// - convert to "1<unit>" or "-1<unit>"
+	if (isTokenNumber(token) && token[4].value === 0 && integerFeatures[name] === true) {
+		// Integer features:
+		// - convert to "1" or "-1"
 		tokenValue = power[operator];
+		tokenUnit = '';
+	} else if (typeof featureUnit !== 'undefined' && isTokenNumber(token) && token[4].value === 0) {
+		// unit-less zero for dimension features:
+		// - resolution does not accept a unit-less zero
+		// - convert to the smallest step for the feature
+		if (name === 'resolution') {
+			return;
+		}
+
+		tokenValue = power[operator] * (featureUnit === 'px' ? pixelStep : step);
 		tokenUnit = featureUnit;
 	} else if (isTokenNumber(token) && token[4].value === 0) {
 		// unit-less zero for number features:
 		// - convert to "1" or "-1"
 		tokenValue = power[operator];
 		tokenUnit = '';
-	} else if ((isTokenDimension(token)) && token[4].value === 0) {
+	} else if (isTokenDimension(token) && token[4].value === 0) {
 		// Zero values:
-		// - convert to "1" or "-1"
-		// - assign a unit when needed
-		tokenValue = power[operator];
-		tokenUnit = token[4].unit;
+		// - convert to the smallest step in the feature unit
+		// - this avoids viewport units that resolve to zero and units that round to zero
+		const zeroUnit = canonicalZeroUnit(featureUnit, token[4].unit);
+		if (!zeroUnit) {
+			return;
+		}
+
+		tokenValue = power[operator] * (zeroUnit === 'px' ? pixelStep : step);
+		tokenUnit = zeroUnit;
 	} else if (isTokenNumber(token) && integerFeatures[name] === true) {
 		// Integer features
 		// - add "+step" or "-step"
