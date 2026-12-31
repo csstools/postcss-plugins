@@ -16,6 +16,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .test-case {
 	color-4: color(Display-P3 1 1 1 / VAR(--ALPHA));
 }
@@ -96,6 +97,7 @@
 }
 
 @supports (color: color(display-p3-linear 0 0 0)) {
+
 .test-display-p3-linear {
 	--color-3: color(display-p3-linear 0.3081 0.014 0.0567 / 0.3);
 }
@@ -150,6 +152,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .test-alpha {
 	color-4: color(display-p3 0.02472 0.01150 0.00574 / var(--foo));
 }
@@ -331,6 +334,7 @@ to-clone {
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: color(display-p3 0.1 0.1 0.1);
@@ -363,7 +367,7 @@ to-clone {
 
 	result: var(--a);
 
-@supports (color: color(display-p3 0 0 0%)) {
+	@supports (color: color(display-p3 0 0 0%)) {
 	--a: color(display-p3 0.1 0.1 0.1);
-}
+	}
 }

@@ -8,6 +8,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .order-1 {
 	order: var(1, linear-gradient(90deg, black 25% 50%, blue 50% 75%));
 }
@@ -18,6 +19,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .order-2 {
 	order: var(linear-gradient(90deg, black 25% 50%, blue 50% 75%), 1);
 }
@@ -28,6 +30,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .order-3 {
 	order: var(linear-gradient(90deg, black 25% 50%, blue 50% 75%), linear-gradient(90deg, black 25% 50%, blue 50% 75%));
 }
@@ -69,6 +72,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 :root {
 	--some-var: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }

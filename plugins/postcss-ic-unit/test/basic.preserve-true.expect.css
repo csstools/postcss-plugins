@@ -10,10 +10,7 @@
 	margin: 0.5em 1em .2em;
 	margin: 0.5ic 1ic .2ic;
 	padding: 2    ic;
-}
-
-@supports (font-size: 1ic) {
-.ic-unit {
+}@supports (font-size: 1ic) {.ic-unit {
 	left: var(--non-existing, 2ic);
 }
 }
@@ -29,6 +26,7 @@ to-clone {
 }
 
 @supports (font-size: 1ic) {
+
 @property --foo {
 	inherits: false;
 	initial-value: 2ic;
@@ -61,7 +59,7 @@ to-clone {
 
 	result: var(--a);
 
-@supports (font-size: 1ic) {
+	@supports (font-size: 1ic) {
 	--a: 2ic;
-}
+	}
 }

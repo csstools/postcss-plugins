@@ -1,0 +1,44 @@
+.plain-after-conditional {
+	--color: red;
+	--color: color-mix(in lch, red, blue);
+	--color: blue;
+}
+
+.plain-important-after-conditional {
+	--color: red;
+	--color: color-mix(in lch, red, blue) !important;
+	--color: blue !important;
+}
+
+.plain-normal-after-important-conditional {
+	--color: red;
+	--color: blue;
+}
+
+@supports (color: color-mix(in lch, red, blue)) {
+
+.plain-normal-after-important-conditional {
+	--color: color-mix(in lch, red, blue) !important;
+}
+}
+
+.conditional-chain {
+	--color: red;
+}
+
+@supports (color: color-mix(in lch, red, blue)) {
+
+.conditional-chain {
+	--color: color-mix(in lch, red, blue);
+	--color: color-mix(in oklab, red, blue);
+}
+}
+
+.conditional-before-plain-after-nested-rule {
+	--color: red;
+	--color: color-mix(in lch, red, blue);
+	@media (min-width: 1px) {
+		color: red;
+	}
+	--color: blue;
+}

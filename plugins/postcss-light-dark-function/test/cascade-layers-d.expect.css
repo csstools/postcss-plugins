@@ -11,10 +11,9 @@
 			}
 		}
 	}
-
-@supports (color: light-dark(red, red)) {
-:root {
+	@supports (color: light-dark(red, red)) {
+	:root {
 		--color: light-dark(red, blue);
 	}
-}
+	}
 }

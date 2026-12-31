@@ -13,6 +13,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 .foo {
 	--image: image(red);
 }
@@ -38,6 +39,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: image(red);
@@ -70,7 +72,7 @@
 
 	result: var(--a);
 
-@supports (background-image: image(red)) {
+	@supports (background-image: image(red)) {
 	--a: image(red);
-}
+	}
 }

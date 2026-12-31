@@ -63,7 +63,7 @@
 
 	result: var(--a);
 
-@supports (color: contrast-color(red)) {
+	@supports (color: contrast-color(red)) {
 	--a: contrast-color(green);
-}
+	}
 }

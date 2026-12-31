@@ -13,10 +13,7 @@
 	--color-rcs-14: rgb(0, 0, 255);
 	--color-rcs-15: rgb(0, 0, 255);
 	--color-rcs-16: rgb(0, 0, 255);
-}
-
-@supports (color: color(display-p3 0 0 0%)) {
-.valid {
+}@supports (color: color(display-p3 0 0 0%)) {.valid {
 	--color-rcs-8: color(display-p3 0.4939 0.10676 0);
 	--color-rcs-9: color(display-p3 0.47553 0.14324 0);
 }

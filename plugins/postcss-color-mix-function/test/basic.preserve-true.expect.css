@@ -22,6 +22,7 @@
 }
 
 @supports (color: color-mix(in lch, red, blue)) {
+
 :root {
 	--purple-plum: color-mix(in lch, purple 50%, plum 50%);
 }
@@ -276,6 +277,7 @@
 }
 
 @supports (color: color-mix(red, blue)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: color-mix(#09232c, white 50%);
@@ -308,9 +310,9 @@
 
 	result: var(--a);
 
-@supports (color: color-mix(in lch, red, blue)) {
+	@supports (color: color-mix(in lch, red, blue)) {
 	--a: color-mix(in lch, purple 50%, plum 50%);
-}
+	}
 }
 
 .out-of-range-origin {

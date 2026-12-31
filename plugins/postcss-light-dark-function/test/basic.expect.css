@@ -126,6 +126,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 .prop {
 	--theme-color: light-dark(cyan, deepskyblue);
 }
@@ -166,7 +167,7 @@
 
 	result: var(--a);
 
-@supports (color: light-dark(red, red)) {
+	@supports (color: light-dark(red, red)) {
 	--a: light-dark(green, blue);
-}
+	}
 }

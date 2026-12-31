@@ -1,27 +1,25 @@
+import type { Declaration } from 'postcss';
 import valueParser from 'postcss-value-parser';
 import { doublePositionGradients } from './custom/double-position-gradients';
 import { matchers } from './matchers';
 import { matches } from './match';
-import type { Declaration } from 'postcss';
 
-const VAR_FUNCTION_NAME_REGEX = /^var$/i;
 
-export function conditionsFromValue(decl: Declaration, mustContainVar = false): Array<string> {
-	const value = decl.value;
-
+export function conditionsFromValue(declaration: Declaration, mustContainVariable = false): Array<string> {
+	const value = declaration.value;
 	const supportConditions: Array<string> = [];
 
 	const relevantMatchers = matchers.filter((matcher) => {
-		return value.includes(matcher.sniff) && (matcher.only_on_property ?? decl.prop) === decl.prop;
+		return value.includes(matcher.sniff) && (matcher.only_on_property ?? declaration.prop) === declaration.prop;
 	});
 
-	let hasVar = false;
+	let hasVariable = false;
 
 	try {
 		const ast = valueParser(value);
 		ast.walk((node) => {
-			if (node.type === 'function' && VAR_FUNCTION_NAME_REGEX.test(node.value)) {
-				hasVar = true;
+			if (node.type === 'function' && node.value.toLowerCase() === 'var') {
+				hasVariable = true;
 			}
 
 			try {
@@ -48,12 +46,11 @@ export function conditionsFromValue(decl: Declaration, mustContainVar = false): 
 
 			supportConditions.push(...doublePositionGradients(node));
 		});
-
 	} catch {
 		/* ignore */
 	}
 
-	if (mustContainVar && !hasVar) {
+	if (mustContainVariable && !hasVariable) {
 		return [];
 	}
 

@@ -8,6 +8,7 @@
 }
 
 @supports (content: "a" / "a") {
+
 .foo {
 	content: var(--b) / var(--a);
 }

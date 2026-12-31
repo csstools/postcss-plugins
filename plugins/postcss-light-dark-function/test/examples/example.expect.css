@@ -17,6 +17,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 .bar {
 	--bar: light-dark(cyan, deepskyblue);
 }

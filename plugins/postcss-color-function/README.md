@@ -91,6 +91,7 @@ postcssColorFunction({ preserve: true })
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 :root {
 	--a-color: color(srgb 0.64331 0.19245 0.16771);
 }

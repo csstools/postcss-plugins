@@ -45,6 +45,7 @@ With both features combined you can mix and match color schemes in a single docu
 }
 
 @supports (color: light-dark(red, red)) {
+
 .bar {
 	--bar: light-dark(cyan, deepskyblue);
 }

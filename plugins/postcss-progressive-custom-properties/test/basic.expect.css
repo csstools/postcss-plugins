@@ -24,16 +24,10 @@
 	--prop-9: red;
 
 	--prop-10: magenta;
-}
-
-@supports (color: oklab(0% 0 0%)) {
-:root {
+}@supports (color: oklab(0% 0 0%)) {:root {
 	--prop-1: oklch(40% 0.234 0.39 / var(--opacity-50));
 }
-}
-
-@supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) and (color: color(xyz 0 0 0%)) and (color: rgba(0 0 0 / 0)) {
-:root {
+}@supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) and (color: color(xyz 0 0 0%)) and (color: rgba(0 0 0 / 0)) {:root {
 	--prop-2: linear-gradient(
 		45deg,
 		rgba(255 255 255 / 0.15) 25%,
@@ -45,58 +39,31 @@
 		transparent
 	);
 }
-}
-
-@supports (font-size: 1ic) {
-:root {
+}@supports (font-size: 1ic) {:root {
 	--prop-3: 2ic;
 }
-}
-
-@supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
-:root {
+}@supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {:root {
 	--gradient-prop-6: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }
-}
-
-@supports (background: conic-gradient(red 0deg, red 0deg 1deg, red 2deg)) {
-:root {
+}@supports (background: conic-gradient(red 0deg, red 0deg 1deg, red 2deg)) {:root {
 	--gradient-prop-7: conic-gradient(yellowgreen 40%, gold 0deg 75%, #f06 0deg);
 }
-}
-
-@supports (background: repeating-linear-gradient(red 0%, red 0% 1%, red 2%)) {
-:root {
+}@supports (background: repeating-linear-gradient(red 0%, red 0% 1%, red 2%)) {:root {
 	--gradient-prop-8: repeating-linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }
-}
-
-@supports (background: repeating-conic-gradient(from 0deg, red 0deg, red 0deg 1deg, red 2deg)) {
-:root {
+}@supports (background: repeating-conic-gradient(from 0deg, red 0deg, red 0deg 1deg, red 2deg)) {:root {
 	--gradient-prop-9: repeating-conic-gradient(from 0deg, yellowgreen 40deg, gold 60deg 75deg, #f06 0deg);
 }
-}
-
-@supports (background: repeating-radial-gradient(red, red 1px 2px, red 3px)) {
-:root {
+}@supports (background: repeating-radial-gradient(red, red 1px 2px, red 3px)) {:root {
 	--gradient-prop-10: repeating-radial-gradient(red 0 8%, yellow 8% 16%, blue 16% 24%);
 }
-}
-
-@supports (color: oklab(0% 0 0%)) {
-:root {
+}@supports (color: oklab(0% 0 0%)) {:root {
 	--prop-8: 1px solid oklch(40% 0.234 0.39 / var(--opacity-50));
 }
-}
-
-@supports (color: rgb(0, 0, 0, 0)) {
-:root {
+}@supports (color: rgb(0, 0, 0, 0)) {:root {
 	--prop-9: rgb(1,1,1,1);
 }
-}
-
-@supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
-:root {
+}@supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {:root {
 	--prop-10: rgba(from magenta calc(r * 2) g b);
 }
 }
@@ -122,6 +89,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .not-root {
 	--color-1: color(srgb 0.64331 0.19245 0.16771);
 }
@@ -150,6 +118,7 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 :root {
 	--color-1: color(srgb 0.64331 0.19245 0.16771);
 	--color-2: color(srgb 0.64331 0.19245 0.16771 / 0.5);
@@ -160,12 +129,14 @@
 }
 
 @supports (color: color(xyz 0 0 0%)) {
+
 :root {
 	--color-6: color(rec2020 0.64331 0.19245 0.16771);
 }
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 :root {
 	--color-7: color(srgb 0.999 0.95 0.95);
 	--color-8: color(display-p3 0.999 0.95 0.95);
@@ -173,6 +144,7 @@
 }
 
 @supports (color: color(xyz 0 0 0%)) {
+
 :root {
 	--color-9: color(rec2020 0.999 0.95 0.95);
 }
@@ -188,30 +160,35 @@
 }
 
 @supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 :root {
 		--gradient-prop-6: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
 }
 }
 
 @supports (background: conic-gradient(in oklch, red 0deg, red 0deg 1deg, red 2deg)) {
+
 :root {
 		--gradient-prop-7: conic-gradient(in oklch, yellowgreen 40%, gold 0deg 75%, #f06 0deg);
 }
 }
 
 @supports (background: repeating-linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 :root {
 		--gradient-prop-8: repeating-linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
 }
 }
 
 @supports (background: repeating-conic-gradient(in oklch from 0deg, red 0deg, red 0deg 1deg, red 2deg)) {
+
 :root {
 		--gradient-prop-9: repeating-conic-gradient(in oklch from 0deg, yellowgreen 40deg, gold 60deg 75deg, #f06 0deg);
 }
 }
 
 @supports (background: repeating-radial-gradient(in oklch, red, red 1px 2px, red 3px)) {
+
 :root {
 		--gradient-prop-10: repeating-radial-gradient(in oklch, red 0 8%, yellow 8% 16%, blue 16% 24%);
 }
@@ -229,6 +206,7 @@
 }
 
 @supports (color: color-mix(in lch, red, blue)) {
+
 :root {
 	--color-mix-1: color-mix(in lch, purple 50%, plum 50%);
 	--color-mix-2: color-mix(in lch longer hue, purple 50%, plum 50%);
@@ -265,12 +243,14 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 :root {
 	--color-mix-1: color(display-p3 0.64331 0.19245 0.16771);
 }
 }
 
 @supports (color: color-mix(in lch, red, blue)) {
+
 :root {
 	--color-mix-1: color-mix(in lch, purple 50%, plum 50%);
 	--color-mix-2: color-mix(in lch longer hue, purple 50%, plum 50%);
@@ -278,12 +258,14 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 :root {
 	--color-mix-2: color(display-p3 0.64331 0.19245 0.16771);
 }
 }
 
 @supports (color: color-mix(in lch, red)) {
+
 :root {
 	--color-mix-3: color-mix(in srgb, red, lime, blue);
 	--color-mix-4: color-mix(in srgb, red);
@@ -291,12 +273,14 @@
 }
 
 @supports (color: color-mix(in display-p3-linear, red, blue)) {
+
 :root {
 	--color-mix-5: color-mix(in display-p3-linear, purple, pink);
 }
 }
 
 @supports (color: color-mix(red, blue)) {
+
 :root {
 	--color-mix-6: color-mix(purple, pink);
 	--color-mix-7: color-mix(red 10%, purple 20%, pink 30%);
@@ -320,6 +304,7 @@
 }
 
 @supports (color: color(xyz 0 0 0%)) and (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 :root {
 	--color-rcs-1: color(from color(a98-rgb 0.7 0.5 0.3) a98-rgb r g b / alpha);
 	--color-rcs-2: color(from color(a98-rgb 0.7 0.5 0.3) a98-rgb r g b / none);
@@ -329,12 +314,14 @@
 }
 
 @supports (color: hwb(0 0% 0%)) and (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 :root {
 	--color-rcs-5: hwb(from hwb(50deg 20% 30%) h w b);
 }
 }
 
 @supports (color: lab(0% 0 0%)) and (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 :root {
 	--color-rcs-6: lab(from lab(40% 56.6 39) l a b);
 	--color-rcs-7: lch(from lch(40% 56.6 39) l c h);
@@ -342,6 +329,7 @@
 }
 
 @supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) and (color: oklab(0% 0 0%)) {
+
 :root {
 	--color-rcs-8: oklab(from oklab(40% 0.566 0.39) l a b);
 	--color-rcs-9: oklch(from oklch(40% 0.566 39deg) l c h);
@@ -349,6 +337,7 @@
 }
 
 @supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 :root {
 	--color-rcs-10: rgb(from blue r g b);
 	--color-rcs-11: rgb(from blue r g b / alpha);
@@ -357,6 +346,7 @@
 }
 
 @supports (color: color(from red display-p3-linear r g b)) {
+
 :root {
 	--color-rcs-13: color(from red display-p3-linear r g b);
 }
@@ -378,6 +368,7 @@
 }
 
 @supports (color: lab(from red l 1 1% / calc(alpha + 0.1))) {
+
 :root {
 	--color-rcs-invalid-1: rgba(from blue r g b);
 	--color-rcs-invalid-2: hsla(from blue h s l);
@@ -393,6 +384,7 @@
 }
 
 @supports (color: alpha(from red / 1)) {
+
 :root {
 	--alpha-1: alpha(from red / 0.5);
 	--alpha-2: alpha(from red);
@@ -405,6 +397,7 @@
 }
 
 @supports (color: rgb(0 0 0 / 0)) {
+
 .property-with-var--1 {
 	color: rgb(87 107 149 / var(--opacity));
 }
@@ -416,6 +409,7 @@
 }
 
 @supports (color: rgb(0 0 0 / 0)) {
+
 .property-with-var--1-1 {
 	color: rgb(87 107 149 / var(--opacity));
 }
@@ -427,6 +421,7 @@
 }
 
 @supports (color: rgb(0 0 0 / 0)) {
+
 .property-with-var--2 {
 	color: rgb(87 107 149 / calc(var(--opacity) / 2));
 }
@@ -449,12 +444,11 @@
 	@media screen {
 		--prop-8: 1px solid red;
 	}
-
-@supports (color: oklab(0% 0 0%)) {
-@media screen {
+	@supports (color: oklab(0% 0 0%)) {
+	@media screen {
 		--prop-8: 1px solid oklch(40% 0.234 0.39 / var(--opacity-50));
 	}
-}
+	}
 }
 
 :root {
@@ -462,6 +456,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 :root {
 	--color-light-dark-1: light-dark(green, blue);
 }
@@ -472,6 +467,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 :root {
 	color: light-dark(var(--green), blue);
 }
@@ -482,6 +478,7 @@
 }
 
 @supports (color: contrast-color(red)) {
+
 :root {
 	--color-contrast-color-1: contrast-color(green);
 }
@@ -492,6 +489,7 @@
 }
 
 @supports (color: contrast-color(red)) {
+
 :root {
 	color: contrast-color(var(--green));
 }
@@ -502,6 +500,7 @@
 }
 
 @supports (content: "a" / "a") {
+
 .content-alt-text-a {
 	content: "a" / var(--foo);
 }
@@ -512,6 +511,7 @@
 }
 
 @supports (content: "a" / "a") {
+
 .content-alt-text-b {
 	content: "a" attr(href) "b" / var(--foo) "c";
 }
@@ -532,6 +532,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 :root {
 	--image-function-1: image(red);
 }
@@ -542,6 +543,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 :root {
 	color: image(var(--green));
 }
@@ -553,6 +555,7 @@
 }
 
 @supports (background-image: image(red)) {
+
 :root {
 	background: image(var(--green));
 	background-size: 100px;
@@ -564,12 +567,14 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 .triple-declarations {
 	--alpha: color(srgb 1 0 0);
 }
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .triple-declarations {
 	--alpha: oklch(50% 50% 0);
 }
@@ -581,6 +586,7 @@
 }
 
 @supports (background-image: image(red)) and (color: oklab(0% 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: image(green) oklch(0 0 0);
@@ -593,6 +599,30 @@
 		color: green;
 		width: 10px;
 	}
+}
+
+@supports (background-image: image(red)) {
+
+@keyframes --foo {
+	to {
+		background: var(--green);
+		background: image(var(--green));
+		color: green;
+		width: 10px;
+	}
+}
+}
+
+@supports (color: oklab(0% 0 0%)) {
+
+@keyframes --foo {
+	to {
+		background: var(--green);
+		color: green;
+		color: oklch(var(--foo) 0 0);
+		width: 10px;
+	}
+}
 }
 
 @supports (background-image: image(red)) and (color: oklab(0% 0 0%)) {
@@ -651,6 +681,26 @@
 	}
 }
 
+@supports (color: color(display-p3 0 0 0%)) {
+
+@keyframes --triple {
+	to {
+		--alpha: red;
+		--alpha: color(srgb 1 0 0);
+	}
+}
+}
+
+@supports (color: oklab(0% 0 0%)) {
+
+@keyframes --triple {
+	to {
+		--alpha: red;
+		--alpha: oklch(50% 50% 0);
+	}
+}
+}
+
 @supports (color: color(display-p3 0 0 0%)) and (color: oklab(0% 0 0%)) {
 
 @keyframes --triple {
@@ -676,6 +726,7 @@
 }
 
 @supports (width: 1vi) {
+
 .logical-units {
 	--prop-1: 2vi;
 	--prop-4: 2svi;
@@ -695,9 +746,9 @@
 
 	result: var(--a);
 
-@supports (color: color(display-p3 0 0 0%)) {
+	@supports (color: color(display-p3 0 0 0%)) {
 	--a: color(display-p3 0.1 0.1 0.1);
-}
+	}
 }
 
 :root {
@@ -705,12 +756,14 @@
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 :root {
 	--firebrick: color(display-p3 1 0.58119 0.72367 / 0.5);
 }
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 :root {
 	--firebrick: oklch(80% 0.4 0.039 / 50%);
 }

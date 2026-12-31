@@ -39,6 +39,7 @@ to-clone {
 }
 
 @supports (color: color(display-p3-linear 0 0 0)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: color(display-p3-linear 0.1 0.1 0.1);
@@ -71,7 +72,7 @@ to-clone {
 
 	result: var(--a);
 
-@supports (color: color(display-p3-linear 0 0 0)) {
+	@supports (color: color(display-p3-linear 0 0 0)) {
 	--a: color(display-p3-linear 0.1 0.1 0.1);
-}
+	}
 }
