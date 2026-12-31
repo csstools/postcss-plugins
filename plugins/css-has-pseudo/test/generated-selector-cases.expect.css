@@ -798,7 +798,7 @@ __foo, .js-has-pseudo [csstools-has-1m-2w-2p-37-14-1a-2u-33-33-15] {
 	order: 199;
 }
 
-.js-has-pseudo [csstools-has-1m-1m-2q-2t-2u-33-36-2t-1m-2w-2p-37-14-1a-2u-33-33-15]:not(does-not-exist) {
+::before:has(.foo) {
 	order: 200;
 }
 

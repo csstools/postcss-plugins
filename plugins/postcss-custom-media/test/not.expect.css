@@ -59,3 +59,21 @@
 }
 }
 }
+
+@media not print and (color) {
+
+@media not (max-color:2147477350) {
+	.a {
+		order: 3;
+	}
+}
+}
+
+@media print and (color) {
+
+@media not (color:2147477350) {
+	.a {
+		order: 3;
+	}
+}
+}

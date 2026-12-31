@@ -177,9 +177,30 @@ import { parse } from '@csstools/media-query-list-parser';
 	assert.deepEqual(
 		result_b,
 		[[
-			'screen',
-			'(color)',
+			'screen and (color)',
 		]],
+	);
+}
+
+{
+	const result_a = parse(
+		'not print and (width >= 10px) and (prefers-color-scheme: dark)',
+		{ preserveInvalidMediaQueries: true },
+	).map((x) => x.negateQuery().map((y) => y.toString().trim()));
+
+	assert.deepEqual(
+		result_a,
+		[['print and (width >= 10px) and (prefers-color-scheme: dark)']],
+	);
+
+	const result_b = parse(
+		'only screen and (color)',
+		{ preserveInvalidMediaQueries: true },
+	).map((x) => x.negateQuery().map((y) => y.toString().trim()));
+
+	assert.deepEqual(
+		result_b,
+		[['not screen', 'not all and (color)']],
 	);
 }
 

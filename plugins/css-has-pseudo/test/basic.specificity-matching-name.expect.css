@@ -287,3 +287,19 @@ body:not(:has(:focus)) {
 #pseudo_main :has(> #b)::before:hover::marker {
 	content: 'must preserve entire pseudo element part outside of the encoding';
 }
+
+.x::before:has(:hover) {
+	order: 100;
+}
+
+.x::before:not(:has(:hover)) {
+	order: 101;
+}
+
+.x::before:has(:hover), .js-has-pseudo [csstools-has-1a-3d-1m-2w-2p-37-14-1a-3e-15]:not(.other-thing-that-does-not-exist) {
+	order: 102;
+}
+
+.x::before:has(:hover), .y:has(.z) {
+	order: 102;
+}

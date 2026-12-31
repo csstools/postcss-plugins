@@ -1,5 +1,9 @@
 # Changes to PostCSS Custom Media
 
+### Unreleased (patch)
+
+- Fix negated custom media queries that include a media type
+
 ### 12.0.4
 
 _November 17, 2026_

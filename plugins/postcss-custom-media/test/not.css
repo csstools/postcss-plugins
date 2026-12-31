@@ -15,3 +15,11 @@
 		order: 2;
 	}
 }
+
+@custom-media --not-print-and-color not print and (color);
+
+@media not (--not-print-and-color) {
+	.a {
+		order: 3;
+	}
+}

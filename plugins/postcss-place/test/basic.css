@@ -37,3 +37,16 @@ e {
 .test-unparseable-var-in-place-declaration {
 	place-content: var(; );
 }
+
+.test-multi-token-values {
+	place-content: safe center;
+	place-items: safe center;
+	place-self: safe center;
+	place-content: first baseline;
+	place-items: safe self-start;
+	place-self: safe center stretch;
+	place-items: center legacy left;
+	place-content: safe center unsafe start;
+	place-self: last baseline safe center;
+	place-content: baseline center;
+}

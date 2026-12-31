@@ -78,11 +78,10 @@ export class MediaQueryWithType {
 					[],
 					[
 						[TokenType.Ident, mediaType, -1, -1, { value: mediaType }]
-					]
+					],
+					this.and,
+					this.media,
 				),
-				new MediaQueryWithoutType(
-					this.media
-				)
 			];
 		}
 

@@ -1,5 +1,9 @@
 # Changes to Media Query List Parser
 
+### Unreleased (patch)
+
+- Fix `negateQuery()` for negated media queries with a media type and condition
+
 ### 5.0.3
 
 _November 17, 2026_

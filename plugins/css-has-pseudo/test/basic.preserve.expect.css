@@ -152,3 +152,15 @@
 .js-has-pseudo [csstools-has-z-34-37-2t-39-2s-33-2n-31-2p-2x-32-w-1m-2w-2p-37-14-1q-w-z-2q-15]:not(#does-not-exist):not(#does-not-exist)::before:hover::marker {
 	content: 'must preserve entire pseudo element part outside of the encoding';
 }
+
+.x::before:has(:hover) {
+	order: 100;
+}
+
+.x::before:not(:has(:hover)) {
+	order: 101;
+}
+
+.x::before:has(:hover), .js-has-pseudo [csstools-has-1a-3d-1m-2w-2p-37-14-1a-3e-15]:not(.does-not-exist) {
+	order: 102;
+}

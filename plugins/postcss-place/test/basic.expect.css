@@ -75,3 +75,36 @@ e {
 	justify-content: var(; );
 	place-content: var(; );
 }
+
+.test-multi-token-values {
+	align-content: safe center;
+	justify-content: safe center;
+	place-content: safe center;
+	align-items: safe center;
+	justify-items: safe center;
+	place-items: safe center;
+	align-self: safe center;
+	justify-self: safe center;
+	place-self: safe center;
+	align-content: first baseline;
+	justify-content: start;
+	place-content: first baseline;
+	align-items: safe self-start;
+	justify-items: safe self-start;
+	place-items: safe self-start;
+	align-self: safe center;
+	justify-self: stretch;
+	place-self: safe center stretch;
+	align-items: center;
+	justify-items: legacy left;
+	place-items: center legacy left;
+	align-content: safe center;
+	justify-content: unsafe start;
+	place-content: safe center unsafe start;
+	align-self: last baseline;
+	justify-self: safe center;
+	place-self: last baseline safe center;
+	align-content: baseline;
+	justify-content: center;
+	place-content: baseline center;
+}

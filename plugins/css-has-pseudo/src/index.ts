@@ -98,6 +98,10 @@ const creator: PluginCreator<pluginOptions> = (opts?: pluginOptions) => {
 								return;
 							}
 
+							if (hasPseudoElementBefore(node)) {
+								return;
+							}
+
 							const container = node.parent;
 							if (!container) {
 								return;
@@ -183,7 +187,8 @@ const creator: PluginCreator<pluginOptions> = (opts?: pluginOptions) => {
 					}
 
 					transformedNodes.add(rule);
-					rule.cloneBefore({ selectors: selectors });
+					const clone = rule.cloneBefore({ selectors: selectors });
+					transformedNodes.add(clone);
 
 					if (!options.preserve) {
 						rule.remove();
@@ -198,6 +203,37 @@ creator.postcss = true;
 
 export default creator;
 export { creator as 'module.exports' };
+
+function hasPseudoElementBefore(node: parser.Pseudo): boolean {
+	let child: parser.Node = node;
+	let parent = node.parent;
+
+	while (parent) {
+		if (parent.type === 'selector') {
+			const index = parent.nodes.indexOf(child);
+
+			for (let i = index - 1; i >= 0; i--) {
+				const sibling = parent.nodes[i];
+				if (sibling.type === 'combinator') {
+					break;
+				}
+
+				if (parser.isPseudoElement(sibling)) {
+					return true;
+				}
+			}
+		}
+
+		if (parent.type === 'root') {
+			break;
+		}
+
+		child = parent as parser.Node;
+		parent = parent.parent;
+	}
+
+	return false;
+}
 
 function isWithinSupportCheck(rule: Rule): boolean {
 	let ruleParent: Container<ChildNode> | Document | undefined = rule.parent;
