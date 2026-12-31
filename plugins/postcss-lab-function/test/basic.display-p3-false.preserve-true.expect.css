@@ -110,6 +110,7 @@
 }
 
 @supports (color: lab(0% 0 0%)) {
+
 .test-alpha-lab {
 	color-4: lab(1% 1 1 / var(--foo));
 }
@@ -129,6 +130,7 @@
 }
 
 @supports (color: lab(0% 0 0%)) {
+
 .test-alpha-lch {
 	color-4: lch(1% 1 1 / var(--foo));
 }
@@ -305,6 +307,7 @@ to-clone {
 }
 
 @supports (color: lab(0% 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: lch(60% 50 180);
@@ -334,10 +337,9 @@ to-clone {
 
 @function --b() {
 	--a: rgb(179, 35, 35);
+	@supports (color: lab(0% 0 0%)) {
+	--a: lab(40% 56.6 39);
+	}
 
 	result: var(--a);
-
-@supports (color: lab(0% 0 0%)) {
-	--a: lab(40% 56.6 39);
-}
 }

@@ -116,6 +116,7 @@
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .test-alpha-oklab {
 	color-4: oklab(1% 0.01 0.01 / var(--foo));
 }
@@ -133,6 +134,7 @@
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 .test-alpha-oklch {
 	color-4: oklch(1% 0.01 0.01 / var(--foo));
 }
@@ -269,6 +271,7 @@
 }
 
 @supports (color: oklab(0% 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: oklch(60% 0.1250 180);
@@ -298,10 +301,9 @@
 
 @function --b() {
 	--a: rgb(180, 6, 95);
+	@supports (color: oklab(0% 0 0%)) {
+	--a: oklch(50% 50% 0);
+	}
 
 	result: var(--a);
-
-@supports (color: oklab(0% 0 0%)) {
-	--a: oklch(50% 50% 0);
-}
 }

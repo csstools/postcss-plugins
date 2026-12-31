@@ -1,9 +1,6 @@
 .a {
 	--color: rgb(0, 0, 0);
-}
-
-@supports (color: contrast-color(red)) and (color: oklab(0% 0 0%)) {
-.a {
+}@supports (color: contrast-color(red)) and (color: oklab(0% 0 0%)) {.a {
 	--color: contrast-color(oklch(82.06% 0.2 330.35));
 }
 }
@@ -14,6 +11,7 @@
 }
 
 @supports (color: contrast-color(red)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: contrast-color(green);

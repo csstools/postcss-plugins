@@ -90,6 +90,7 @@ postcssImageFunction({ preserve: true })
 }
 
 @supports (background-image: image(red)) {
+
 .foo {
 	--bg-image: image(transparent);
 }

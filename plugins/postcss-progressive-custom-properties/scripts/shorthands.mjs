@@ -2,6 +2,7 @@ import css from '@webref/css';
 import fs from 'node:fs/promises';
 
 const shorthands = new Map();
+const logicalPropertyGroups = new Map();
 
 const listedProperties = (await css.listAll()).properties;
 
@@ -46,7 +47,20 @@ for (const property of listedProperties) {
 		list.add(property.name);
 
 		shorthands.set(property.logicalPropertyGroup, list);
+
+		let logicalGroup = logicalPropertyGroups.get(property.logicalPropertyGroup) ?? new Set();
+		logicalGroup.add(property.name);
+		logicalPropertyGroups.set(property.logicalPropertyGroup, logicalGroup);
 	}
+}
+
+for (const [alias, target] of [
+	['grid-row-gap', 'row-gap'],
+	['grid-column-gap', 'column-gap'],
+]) {
+	const list = shorthands.get(alias) ?? new Set();
+	list.add(target);
+	shorthands.set(alias, list);
 }
 
 function flatten(x) {
@@ -84,3 +98,11 @@ for (const [shorthand, longhands] of flatten(shorthands)) {
 await fs.writeFile(
 	'./src/shorthands.ts',
 	'export const shorthands = new Map(' + JSON.stringify(output, null, '\t') + ');\n');
+
+await fs.writeFile(
+	'./src/logical-property-groups.ts',
+	'export const logicalPropertyGroups = new Map(' + JSON.stringify(
+		[...logicalPropertyGroups].map(([group, properties]) => [group, [...properties]]),
+		null,
+		'\t',
+	) + ');\n');

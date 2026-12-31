@@ -126,6 +126,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 .prop {
 	--theme-color: light-dark(cyan, deepskyblue);
 }
@@ -163,10 +164,9 @@
 @function --b() {
 	--csstools-light-dark-toggle--15: var(--csstools-color-scheme--light) blue;
 	--a: var(--csstools-light-dark-toggle--15, green);
+	@supports (color: light-dark(red, red)) {
+	--a: light-dark(green, blue);
+	}
 
 	result: var(--a);
-
-@supports (color: light-dark(red, red)) {
-	--a: light-dark(green, blue);
-}
 }

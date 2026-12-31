@@ -1460,5 +1460,17 @@ export const shorthands = new Map([
 			"white-space-collapse",
 			"text-wrap-mode"
 		]
+	],
+	[
+		"grid-row-gap",
+		[
+			"row-gap"
+		]
+	],
+	[
+		"grid-column-gap",
+		[
+			"column-gap"
+		]
 	]
 ]);

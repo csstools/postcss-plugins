@@ -1,5 +1,9 @@
 # Changes to PostCSS Progressive Custom Properties
 
+### Unreleased (patch)
+
+- Preserve source order and fallback behavior for later declarations, including shorthands, `all`, nested rules, conditional rules, and independent keyframes conditions
+
 ### 5.1.5
 
 _October 29, 2026_

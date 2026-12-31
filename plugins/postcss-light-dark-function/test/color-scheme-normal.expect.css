@@ -15,6 +15,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 .foo {
 	--color: light-dark(white, black);
 }

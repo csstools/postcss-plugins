@@ -7,10 +7,7 @@
 
 	--point-five: 0.5;
 	--firebrick-var: oklch(40% var(--point-five) 0.1324 / var(--opacity-50));
-}
-
-@supports (color: color(display-p3 0 0 0%)) {
-:root {
+}@supports (color: color(display-p3 0 0 0%)) {:root {
 	--firebrick: color(display-p3 0.50431 0 0.22558);
 	--firebrick-a50: color(display-p3 0.49825 0 0.26185 / 0.5);
 	--firebrick-a50-var: color(display-p3 0.49825 0 0.26185 / var(--opacity-50));
@@ -22,7 +19,10 @@
 	--firebrick: rgba(255, 155, 186, 0.5);
 }
 
+
 @supports (color: color(display-p3 0 0 0%)) {
+
+
 :root {
 	--firebrick: color(display-p3 1 0.58119 0.72367 / 0.5);
 }

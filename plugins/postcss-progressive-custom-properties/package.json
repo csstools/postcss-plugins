@@ -31,6 +31,7 @@
 		"dist"
 	],
 	"dependencies": {
+		"postcss-selector-parser": "^7.1.8",
 		"postcss-value-parser": "^4.2.0"
 	},
 	"peerDependencies": {
@@ -41,7 +42,7 @@
 		"@webref/css": "^8.7.7"
 	},
 	"scripts": {
-		"build": "node ./scripts/matchers.mjs && node ./scripts/shorthands.mjs && eslint --fix ./src/matchers.ts ./src/shorthands.ts  && rollup -c ../../rollup/default.mjs",
+		"build": "node ./scripts/matchers.mjs && node ./scripts/shorthands.mjs && eslint --fix ./src/matchers.ts ./src/shorthands.ts ./src/logical-property-groups.ts  && rollup -c ../../rollup/default.mjs",
 		"docs": "node ../../.github/bin/generate-docs/install.mjs",
 		"lint": "node ../../.github/bin/format-package-json.mjs",
 		"prepublishOnly": "npm run build && npm run test",
