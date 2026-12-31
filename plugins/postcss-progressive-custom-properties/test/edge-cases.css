@@ -1,0 +1,318 @@
+/* Regression: the enhanced longhand must not be hoisted past a later shorthand that resets it. */
+.shorthand-after-longhand {
+	--opacity: 0.5;
+	background-color: red;
+	background-color: rgb(87 107 149 / var(--opacity));
+	background: none;
+}
+
+/* Regression: logical and physical longhands in the same logical property group can override each other. */
+.logical-property-override {
+	inline-size: 10px;
+	inline-size: calc(1vi + var(--offset));
+	width: 20px;
+}
+
+/* Regression: cloning a plain shorthand must also clone later overrides of other properties it sets. */
+.shorthand-clone-chain {
+	background-image: none;
+	background-image: image(var(--image));
+	background: red;
+	background-color: blue;
+}
+
+/* Regression: `all` must override earlier regular declarations without `@supports` winning over it. */
+.all-reset {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity));
+	all: unset;
+}
+
+/* `all` does not reset custom properties. */
+.all-does-not-reset-custom-properties {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	all: unset;
+}
+
+/* Later CSS-wide keywords override earlier enhanced custom properties. */
+.initial-after-enhanced {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: initial;
+}
+
+.revert-after-enhanced {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: revert;
+}
+
+.unset-after-enhanced {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: unset;
+}
+
+/* Empty and whitespace custom property values still participate in the cascade and override earlier declarations. */
+.empty-after-enhanced {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: ;
+}
+
+.whitespace-after-enhanced {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color:    ;
+}
+
+/* Regular properties, not just custom properties, can be overridden later. */
+.regular-property-override {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity));
+	color: blue;
+}
+
+/* Regression: a later unsupported regular declaration must not leave the earlier enhanced declaration invalid at computed-value time instead of falling back. */
+.later-unsupported-declaration {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity));
+	color: light-dark(white, black);
+}
+
+/* Importance combinations between enhanced and plain declarations. */
+.important-plain-after-normal-conditional {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity));
+	color: blue !important;
+}
+
+.normal-plain-after-important-conditional {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity)) !important;
+	color: blue;
+}
+
+.important-plain-after-important-conditional {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity)) !important;
+	color: blue !important;
+}
+
+/* A later plain declaration after another enhanced declaration still overrides all of them. */
+.plain-after-multiple-conditional {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: color-mix(in lch, red, blue);
+	--color: blue;
+}
+
+/* Important plain declaration after a normal important-only sequence. */
+.mixed-importance-after-important-conditional {
+	--color: red;
+	--color: color-mix(in lch, red, blue) !important;
+	--color: blue;
+	--color: green !important;
+}
+
+/* Multiple support conditions with a later plain declaration. */
+.multiple-conditions-with-later-plain {
+	--opacity: 0.5;
+	color: red;
+	color: rgb(87 107 149 / var(--opacity));
+	color: color-mix(in lch, var(--color-a), var(--color-b));
+	color: blue;
+}
+
+/* Custom properties are case-sensitive, regular properties are not. */
+.custom-property-case-sensitivity {
+	--Color: red;
+	--Color: oklch(0.96 0.08 58);
+	--color: blue;
+}
+
+.regular-property-case-insensitivity {
+	--opacity: 0.5;
+	COLOR: red;
+	COLOR: rgb(87 107 149 / var(--opacity));
+	color: blue;
+}
+
+/* Legacy comma-separated hsl with alpha must only apply when the four-argument form is supported. */
+.hsl-comma-alpha {
+	--color: red;
+	--color: hsl(0, 0%, 0%, 0.5);
+	color: var(--color);
+}
+
+/* Keyframes preserve later declarations and independent support conditions without duplicating the whole rule. */
+@keyframes later-plain-declaration {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+		--color: blue;
+	}
+}
+
+@keyframes later-plain-important-declaration {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58) !important;
+		--color: blue !important;
+	}
+}
+
+/* Regression: keyframes with independent support conditions must keep partially supported enhancements. */
+@keyframes independent-conditions {
+	to {
+		color: red;
+		color: oklch(var(--lightness) 0.2 20);
+		background-color: red;
+		background-color: rgb(87 107 149 / var(--opacity));
+	}
+}
+
+@keyframes multiple-independent-conditions {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+		--mix: red;
+		--mix: color-mix(in lch, red, blue);
+		--image: none;
+		--image: image(var(--image));
+		--size: 1px;
+		--size: calc(1vi + var(--offset));
+		--light: red;
+		--light: light-dark(red, blue);
+	}
+}
+
+/* @property and @function declarations can also be overridden later. */
+@property --color-later-plain {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: red;
+	initial-value: oklch(0.96 0.08 58);
+	initial-value: blue;
+}
+
+@function --later-plain-declaration() {
+	--color: red;
+	--color: oklch(0.96 0.08 58);
+	--color: blue;
+	result: var(--color);
+}
+
+@function --later-plain-result(--opacity) {
+	result: red;
+	result: rgb(87 107 149 / var(--opacity));
+	result: blue;
+}
+
+/* Case-insensitive CSS syntax. */
+.case-insensitive-syntax {
+	--color: red;
+	--color: OKLCH(0.96 0.08 58);
+	--inline-size: 1px;
+	--inline-size: 2VI;
+	content: "fallback";
+	CONTENT: "enhanced" / var(--alt);
+}
+
+/* Comments inside function values. */
+.comments-in-values {
+	--color: red;
+	--color: oklch(0.96/**/0.08 58);
+	--mix: red;
+	--mix: color-mix(in/**/lch, red/**/50%, blue);
+	--rgb: red;
+	--rgb: rgb(1/**/ 2 3 / 0.5);
+}
+
+/* Keyframes inside unrelated and matching @supports rules. */
+@supports (display: grid) {
+	@keyframes unrelated-supports {
+		to {
+			--color: red;
+			--color: oklch(0.96 0.08 58);
+		}
+	}
+}
+
+@supports (color: oklab(0% 0 0)) {
+	@keyframes matching-supports {
+		to {
+			--color: red;
+			--color: oklch(0.96 0.08 58);
+		}
+	}
+}
+
+/* Prefixed keyframes. */
+@-webkit-keyframes prefixed-keyframes {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+	}
+}
+
+/* Descriptor at-rules keep required descriptors. */
+@font-face {
+	font-family: TestFont;
+	font-weight: 400;
+	src: url("a.woff2");
+	src: image(var(--font));
+}
+
+@counter-style test-counter {
+	system: cyclic;
+	symbols: "a";
+	symbols: image(var(--symbol));
+}
+
+/* @function result order relative to nested conditional rules. */
+@function --media-result-order(--alpha) {
+	result: rgb(0, 0, 255 / var(--alpha));
+	result: color(display-p3 1 0 0 / var(--alpha));
+	@media (min-width: 1px) {
+		result: rgb(0, 128, 0);
+	}
+}
+
+/* Legacy grid gap aliases participate in shorthand reset relations. */
+.legacy-grid-row-gap-reset {
+	--offset: 0px;
+	grid-row-gap: 1px;
+	grid-row-gap: calc(1vi + var(--offset));
+	grid-gap: 2px;
+}
+
+.legacy-grid-column-gap-reset {
+	--offset: 0px;
+	grid-column-gap: 1px;
+	grid-column-gap: calc(1vi + var(--offset));
+	grid-gap: 2px;
+}
+
+/* Keyframes with four independent conditions reuse helper custom properties for identical values. */
+@keyframes helper-deduplicated-values {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+		--mix: red;
+		--mix: color-mix(in lch, red, blue);
+		--light: red;
+		--light: light-dark(red, blue);
+		--tone: red;
+		--tone: rgb(87 107 149 / var(--alpha, 0.5));
+		--duplicate: red;
+		--duplicate: oklch(0.96 0.08 58);
+	}
+}

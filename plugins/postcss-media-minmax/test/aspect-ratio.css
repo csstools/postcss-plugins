@@ -18,3 +18,41 @@
 @media screen and (aspect-ratio) and (calc(0.33 + 0.66) / 1000 <= aspect-ratio <= calc(11.1 + 5.9)  /  9) {}
 
 @media screen and (0/0 < aspect-ratio < calc(11.1 + 5.9)/9) {}
+
+@media screen and (aspect-ratio > 1/0) {}
+
+@media screen and (aspect-ratio < 1/0) {}
+
+@media screen and (aspect-ratio > 1 / calc(0)) {}
+
+@media screen and (aspect-ratio > 16/9) {}
+
+@media screen and (aspect-ratio < 16/9) {}
+
+@media screen and (aspect-ratio > 1/0.5) {}
+
+@media screen and (aspect-ratio < 1/0.5) {}
+
+@media screen and (aspect-ratio > 1.5/1) {}
+
+@media screen and (aspect-ratio < 1.5/1) {}
+
+@media screen and (aspect-ratio > calc(0.5)/1) {}
+
+@media screen and (aspect-ratio > 1/calc(0.5)) {}
+
+@media screen and (aspect-ratio > calc(1 + 1)/1) {}
+
+@media screen and (aspect-ratio > 1/calc(2)) {}
+
+@media screen and (aspect-ratio > 2) {}
+
+@media screen and (aspect-ratio < 2) {}
+
+@media screen and (aspect-ratio > 1.5) {}
+
+@media screen and (aspect-ratio < 1.5) {}
+
+@media screen and (aspect-ratio > calc(2)) {}
+
+@media screen and (aspect-ratio > calc(0.5)) {}

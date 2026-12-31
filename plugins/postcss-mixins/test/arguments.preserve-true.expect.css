@@ -196,6 +196,9 @@
 
 .inherit-argument {
 	--color: green;
+	--_csstools-mix-165tpc7-arg-17: inherit;
+	--_csstools-m-165tpc7-g--color: var(--_csstools-mix-165tpc7-arg-17);
+	color: var(--_csstools-m-165tpc7-g--color, red);
 	@apply --inherit-argument(inherit);
 }
 
@@ -204,9 +207,9 @@
 }
 
 .universal-type {
-	--_csstools-mix-165tpc7-arg-17: green;
-	--_csstools-m-165tpc7-g--color: var(--_csstools-mix-165tpc7-arg-17);
-	color: var(--_csstools-m-165tpc7-g--color);
+	--_csstools-mix-165tpc7-arg-18: green;
+	--_csstools-m-165tpc7-h--color: var(--_csstools-mix-165tpc7-arg-18);
+	color: var(--_csstools-m-165tpc7-h--color);
 	@apply --universal-type(green);
 }
 
@@ -249,9 +252,9 @@
 }
 
 .comment-in-value {
-	--_csstools-mix-165tpc7-arg-18: /* argument */ green;
-	--_csstools-m-165tpc7-h--color: var(--_csstools-mix-165tpc7-arg-18);
-	color: var(--_csstools-m-165tpc7-h--color);
+	--_csstools-mix-165tpc7-arg-19: /* argument */ green;
+	--_csstools-m-165tpc7-i--color: var(--_csstools-mix-165tpc7-arg-19);
+	color: var(--_csstools-m-165tpc7-i--color);
 	@apply --comment-in-value(/* argument */ green);
 }
 
@@ -261,6 +264,9 @@
 
 .initial-argument {
 	--color: green;
+	--_csstools-mix-165tpc7-arg-20: initial;
+	--_csstools-m-165tpc7-j--color: var(--_csstools-mix-165tpc7-arg-20);
+	color: var(--_csstools-m-165tpc7-j--color, red);
 	@apply --initial-argument(initial);
 }
 
@@ -270,6 +276,9 @@
 
 .unset-argument {
 	--color: green;
+	--_csstools-mix-165tpc7-arg-21: unset;
+	--_csstools-m-165tpc7-k--color: var(--_csstools-mix-165tpc7-arg-21);
+	color: var(--_csstools-m-165tpc7-k--color, red);
 	@apply --unset-argument(unset);
 }
 
@@ -279,6 +288,9 @@
 
 .revert-argument {
 	--color: green;
+	--_csstools-mix-165tpc7-arg-22: revert;
+	--_csstools-m-165tpc7-l--color: var(--_csstools-mix-165tpc7-arg-22);
+	color: var(--_csstools-m-165tpc7-l--color, red);
 	@apply --revert-argument(revert);
 }
 
@@ -288,6 +300,9 @@
 
 .revert-layer-argument {
 	--color: green;
+	--_csstools-mix-165tpc7-arg-23: revert-layer;
+	--_csstools-m-165tpc7-m--color: var(--_csstools-mix-165tpc7-arg-23);
+	color: var(--_csstools-m-165tpc7-m--color, red);
 	@apply --revert-layer-argument(revert-layer);
 }
 
@@ -297,8 +312,8 @@
 
 .unset-default {
 	--color: green;
-	--_csstools-m-165tpc7-i--color: initial;
-	color: var(--_csstools-m-165tpc7-i--color, red);
+	--_csstools-m-165tpc7-n--color: initial;
+	color: var(--_csstools-m-165tpc7-n--color, red);
 	@apply --unset-default;
 }
 
@@ -308,9 +323,9 @@
 
 .comment-inherit-default {
 	--color: green;
-	--_csstools-mix-165tpc7-arg-19: var(--color);
-	--_csstools-m-165tpc7-j--color: var(--_csstools-mix-165tpc7-arg-19);
-	color: var(--_csstools-m-165tpc7-j--color, red);
+	--_csstools-mix-165tpc7-arg-24: var(--color);
+	--_csstools-m-165tpc7-o--color: var(--_csstools-mix-165tpc7-arg-24);
+	color: var(--_csstools-m-165tpc7-o--color, red);
 	@apply --comment-inherit-default;
 }
 
@@ -320,5 +335,8 @@
 
 .comment-inherit-argument {
 	--color: green;
+	--_csstools-mix-165tpc7-arg-25: /* comment */ inherit;
+	--_csstools-m-165tpc7-p--color: var(--_csstools-mix-165tpc7-arg-25);
+	color: var(--_csstools-m-165tpc7-p--color, red);
 	@apply --comment-inherit-argument(/* comment */ inherit);
 }

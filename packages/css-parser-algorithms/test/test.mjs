@@ -20,6 +20,7 @@ import './cases/query-with-type/0003.mjs';
 
 import './cases/replacer/0001.mjs';
 import './cases/replacer/0002.mjs';
+import './cases/replacer/0003.mjs';
 
 import './cases/source-indices/0001.mjs';
 
@@ -50,6 +51,7 @@ import './cases/various/0023.mjs';
 import './cases/walker/0001.mjs';
 import './cases/walker/0002.mjs';
 import './cases/walker/0003.mjs';
+import './cases/walker/0004.mjs';
 
 import './cases/wpt/0001.mjs';
 import './cases/wpt/0002.mjs';

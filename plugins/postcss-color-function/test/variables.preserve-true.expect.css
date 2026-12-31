@@ -7,10 +7,7 @@
 
 	--point-5: 0.5;
 	--one-var: color(srgb 0.64331 var(--point-5) 0.16771 / var(--opacity-50));
-}
-
-@supports (color: color(display-p3 0 0 0%)) {
-:root {
+}@supports (color: color(display-p3 0 0 0%)) {:root {
 	--one: color(srgb 0.64331 0.19245 0.16771);
 	--one-a50: color(srgb 0.64331 0.19245 0.16771 / 0.5);
 	--one-a50-var: color(srgb 0.64331 0.19245 0.16771 / var(--opacity-50));

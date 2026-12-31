@@ -116,6 +116,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .double-position-gradients {
 	--_csstools-cf-h7k22i-s-result: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }
@@ -135,6 +136,7 @@
 }
 
 @supports (background: linear-gradient(red 0%, red 0% 1%, red 2%)) {
+
 .double-position-gradients-var {
 	--_csstools-cf-h7k22i-v-local-local: linear-gradient(90deg, black 25% 50%, blue 50% 75%);
 }
@@ -152,6 +154,7 @@
 }
 
 @supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 .gradients-interpolation-method {
 	--_csstools-cf-h7k22i-w-result: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
 }
@@ -171,6 +174,7 @@
 }
 
 @supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 .gradients-interpolation-method-var {
 	--_csstools-cf-h7k22i-z-local-local: linear-gradient(in oklch 90deg, black 25% 50%, blue 50% 75%);
 }
@@ -264,6 +268,7 @@
 }
 
 @supports (width: 1vi) {
+
 .logical-viewport-units {
 	--_csstools-cf-h7k22i-1c-result: 2vi;
 }
@@ -279,6 +284,7 @@
 }
 
 @supports (width: 1vi) {
+
 .logical-viewport-units-var {
 	--_csstools-cf-h7k22i-1f-local-local: 2vi;
 }

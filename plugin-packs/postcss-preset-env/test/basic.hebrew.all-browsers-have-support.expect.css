@@ -578,6 +578,7 @@
 }
 
 @supports (color: light-dark(red, red)) {
+
 .schemed-prop {
 	--theme-color: light-dark(cyan, deepskyblue);
 }

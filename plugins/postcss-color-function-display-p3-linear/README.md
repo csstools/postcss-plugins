@@ -91,6 +91,7 @@ postcssColorFunctionDisplayP3Linear({ preserve: true })
 }
 
 @supports (color: color(display-p3-linear 0 0 0)) {
+
 :root {
 	--a-color: color(display-p3-linear 0.3081 0.014 0.0567);
 }

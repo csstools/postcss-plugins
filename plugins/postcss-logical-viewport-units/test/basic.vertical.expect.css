@@ -45,6 +45,7 @@
 }
 
 @supports (width: 1vi) {
+
 :root {
 	--var: 5vi;
 }
@@ -66,6 +67,7 @@ to-clone {
 }
 
 @supports (width: 1vi) {
+
 @property --foo {
 	inherits: false;
 	initial-value: 5vi;
@@ -95,10 +97,9 @@ to-clone {
 
 @function --b() {
 	--a: 2vh;
+	@supports (width: 1vi) {
+	--a: 2vi;
+	}
 
 	result: var(--a);
-
-@supports (width: 1vi) {
-	--a: 2vi;
-}
 }

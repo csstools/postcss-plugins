@@ -6,7 +6,7 @@
 
 @media screen and (aspect-ratio) and (min-aspect-ratio: 1 / 1000) and (max-aspect-ratio: 16  /  9) {}
 
-@media screen and (min-aspect-ratio: 1/0) and (max-aspect-ratio: 15.999/9) {}
+@media screen and (min-aspect-ratio: 1/0) and (max-aspect-ratio: 177791/100008) {}
 
 
 @media screen and (min-aspect-ratio: calc(0.33 + 0.66) / 1000) and (max-aspect-ratio: calc(11.1 + 5.9) / 9) {}
@@ -17,4 +17,42 @@
 
 @media screen and (aspect-ratio) and (min-aspect-ratio: calc(0.33 + 0.66) / 1000) and (max-aspect-ratio: calc(11.1 + 5.9)  /  9) {}
 
-@media screen and (min-aspect-ratio: 1/0) and (max-aspect-ratio: 16.999/9) {}
+@media screen and (min-aspect-ratio: 1/0) and (max-aspect-ratio: 188903/100008) {}
+
+@media screen and (min-aspect-ratio: 1/0) {}
+
+@media screen and (max-aspect-ratio: 1/0) {}
+
+@media screen and (min-aspect-ratio: 1 / calc(0)) {}
+
+@media screen and (min-aspect-ratio: 177793/100008) {}
+
+@media screen and (max-aspect-ratio: 177791/100008) {}
+
+@media screen and (min-aspect-ratio: 200001/100000) {}
+
+@media screen and (max-aspect-ratio: 199999/100000) {}
+
+@media screen and (min-aspect-ratio: 150001/100000) {}
+
+@media screen and (max-aspect-ratio: 149999/100000) {}
+
+@media screen and (aspect-ratio > calc(0.5)/1) {}
+
+@media screen and (aspect-ratio > 1/calc(0.5)) {}
+
+@media screen and (min-aspect-ratio: 200001/100000) {}
+
+@media screen and (min-aspect-ratio: 50001/100000) {}
+
+@media screen and (min-aspect-ratio: 200001/100000) {}
+
+@media screen and (max-aspect-ratio: 199999/100000) {}
+
+@media screen and (min-aspect-ratio: 150001/100000) {}
+
+@media screen and (max-aspect-ratio: 149999/100000) {}
+
+@media screen and (min-aspect-ratio: 200001/100000) {}
+
+@media screen and (aspect-ratio > calc(0.5)) {}

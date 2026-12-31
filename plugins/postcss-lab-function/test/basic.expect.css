@@ -236,6 +236,7 @@ to-clone {
 }
 
 @supports (color: color(display-p3 0 0 0%)) {
+
 @property --foo {
 	inherits: false;
 	initial-value: color(display-p3 0.17545 0.64269 0.56213);

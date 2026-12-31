@@ -50,7 +50,7 @@
 	],
 	"dependencies": {
 		"@csstools/selector-specificity": "^6.0.1",
-		"postcss-selector-parser": "^7.1.8"
+		"postcss-selector-parser": "^7.2.1"
 	},
 	"peerDependencies": {
 		"postcss": "^8.4"
@@ -58,7 +58,7 @@
 	"devDependencies": {
 		"@csstools/postcss-bundler": "*",
 		"@csstools/postcss-tape": "*",
-		"puppeteer": "^25.14.0"
+		"puppeteer": "^26.3.0"
 	},
 	"scripts": {
 		"build": "rollup -c ../../rollup/default.mjs",

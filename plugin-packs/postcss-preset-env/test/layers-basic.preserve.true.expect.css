@@ -22,6 +22,7 @@
 	}
 
 @supports (color: lab(0% 0 0%)){
+
 .test-custom-property-fallbacks:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) {
 		--firebrick: lab(40% 56.6 39);
 	}
@@ -842,6 +843,7 @@ h1.test-custom-selectors:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):n
 }
 
 @supports (font-size: 1ic){
+
 .ic-unit:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) {
 	left: var(--non-existing, 2ic);
 }

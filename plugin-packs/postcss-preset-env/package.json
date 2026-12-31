@@ -92,12 +92,12 @@
 		"@csstools/postcss-text-decoration-shorthand": "^5.0.8",
 		"@csstools/postcss-trigonometric-functions": "^5.0.10",
 		"@csstools/postcss-unset-value": "^5.0.0",
-		"autoprefixer": "^10.6.2",
-		"browserslist": "^4.29.5",
+		"autoprefixer": "^10.7.1",
+		"browserslist": "^4.30.0",
 		"css-blank-pseudo": "^8.0.2",
 		"css-has-pseudo": "^8.0.2",
 		"css-prefers-color-scheme": "^11.0.1",
-		"cssdb": "^8.12.0",
+		"cssdb": "^8.12.1",
 		"postcss-attribute-case-insensitive": "^8.0.2",
 		"postcss-clamp": "^4.1.0",
 		"postcss-color-functional-notation": "^8.0.17",
@@ -131,7 +131,7 @@
 		"@csstools/pack-test": "*",
 		"@csstools/postcss-bundler": "*",
 		"@csstools/postcss-tape": "*",
-		"@webref/css": "^8.7.7"
+		"@webref/css": "^8.8.4"
 	},
 	"scripts": {
 		"prebuild": "node ./scripts/generate-plugins-data.mjs && eslint --fix ./src/plugins/*.mjs",

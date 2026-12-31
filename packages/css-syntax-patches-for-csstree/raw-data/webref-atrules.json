@@ -87,6 +87,16 @@
 			"syntax": "<boolean-condition>?"
 		}
 	},
+	"environment-map": {
+		"descriptors": {
+			"format": {
+				"syntax": "equirectangular | cube"
+			},
+			"src": {
+				"syntax": "<image>{1,6}"
+			}
+		}
+	},
 	"font-face": {
 		"descriptors": {
 			"ascent-override": {

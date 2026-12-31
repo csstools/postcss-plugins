@@ -29,6 +29,7 @@ npm install @csstools/postcss-gradients-interpolation-method --save-dev
 }
 
 @supports (background: linear-gradient(in oklch, red 0%, red 0% 1%, red 2%)) {
+
 :root {
 	--background-image: linear-gradient(in oklab, hsl(96, 42%, 24%) 0%, hsl(302, 67%, 25%) 100%);
 }

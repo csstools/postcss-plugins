@@ -40,4 +40,7 @@ postcssTape(plugin)({
 			},
 		},
 	},
+	'overrides': {
+		message: 'supports later declarations',
+	},
 });

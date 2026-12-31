@@ -1,0 +1,7 @@
+@media (horizontal-viewport-segments > 1) {}
+
+@media (horizontal-viewport-segments < 2) {}
+
+@media (vertical-viewport-segments > 1) {}
+
+@media (vertical-viewport-segments < 2) {}
