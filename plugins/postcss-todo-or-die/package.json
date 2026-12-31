@@ -43,10 +43,10 @@
 	"dependencies": {
 		"@csstools/css-parser-algorithms": "^4.0.3",
 		"@csstools/css-tokenizer": "^4.0.3",
-		"browserslist": "^4.29.5"
+		"browserslist": "^4.30.0"
 	},
 	"peerDependencies": {
-		"postcss": "^8.4"
+		"postcss": "^8.5.35"
 	},
 	"devDependencies": {
 		"@csstools/postcss-tape": "*"
