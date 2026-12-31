@@ -300,3 +300,19 @@
 	grid-column-gap: calc(1vi + var(--offset));
 	grid-gap: 2px;
 }
+
+/* Keyframes with four independent conditions reuse helper custom properties for identical values. */
+@keyframes helper-deduplicated-values {
+	to {
+		--color: red;
+		--color: oklch(0.96 0.08 58);
+		--mix: red;
+		--mix: color-mix(in lch, red, blue);
+		--light: red;
+		--light: light-dark(red, blue);
+		--tone: red;
+		--tone: rgb(87 107 149 / var(--alpha, 0.5));
+		--duplicate: red;
+		--duplicate: oklch(0.96 0.08 58);
+	}
+}

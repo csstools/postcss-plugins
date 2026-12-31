@@ -37,6 +37,127 @@ type ConditionalSegment = {
 
 type OutputSegment = OrdinarySegment | ConditionalSegment;
 
+type GroupTargetIndex = {
+	allRegularImportant: Set<SupportGroup>,
+	allRegularNormal: Set<SupportGroup>,
+	anyRegularImportant: Set<SupportGroup>,
+	anyRegularNormal: Set<SupportGroup>,
+	regularImportant: Map<string, Set<SupportGroup>>,
+	regularNormal: Map<string, Set<SupportGroup>>,
+	variableImportant: Map<string, Set<SupportGroup>>,
+	variableNormal: Map<string, Set<SupportGroup>>,
+};
+
+function createGroupTargetIndex(): GroupTargetIndex {
+	return {
+		allRegularImportant: new Set(),
+		allRegularNormal: new Set(),
+		anyRegularImportant: new Set(),
+		anyRegularNormal: new Set(),
+		regularImportant: new Map(),
+		regularNormal: new Map(),
+		variableImportant: new Map(),
+		variableNormal: new Map(),
+	};
+}
+
+function addGroupToTargetMap(
+	map: Map<string, Set<SupportGroup>>,
+	property: string,
+	group: SupportGroup,
+): void {
+	let groups = map.get(property);
+	if (!groups) {
+		groups = new Set();
+		map.set(property, groups);
+	}
+	groups.add(group);
+}
+
+function registerGroupTargets(
+	index: GroupTargetIndex,
+	group: SupportGroup,
+	targets: PropertyTargets,
+	important: boolean,
+): void {
+	if (targets.variable) {
+		const map = important ? index.variableImportant : index.variableNormal;
+		for (const property of targets.properties) {
+			addGroupToTargetMap(map, property, group);
+		}
+		return;
+	}
+
+	(important ? index.anyRegularImportant : index.anyRegularNormal).add(group);
+
+	if (targets.allRegularProperties) {
+		(important ? index.allRegularImportant : index.allRegularNormal).add(group);
+		return;
+	}
+
+	const map = important ? index.regularImportant : index.regularNormal;
+	for (const property of targets.properties) {
+		addGroupToTargetMap(map, property, group);
+	}
+}
+
+function candidateGroupsForTargets(
+	index: GroupTargetIndex,
+	targets: PropertyTargets,
+	important: boolean,
+): Set<SupportGroup> {
+	const candidates = new Set<SupportGroup>();
+
+	const addFromMap = (map: Map<string, Set<SupportGroup>>, property: string): void => {
+		const groups = map.get(property);
+		if (!groups) {
+			return;
+		}
+		for (const group of groups) {
+			candidates.add(group);
+		}
+	};
+
+	if (targets.variable) {
+		for (const property of targets.properties) {
+			addFromMap(index.variableNormal, property);
+			if (important) {
+				addFromMap(index.variableImportant, property);
+			}
+		}
+		return candidates;
+	}
+
+	if (targets.allRegularProperties) {
+		for (const group of index.anyRegularNormal) {
+			candidates.add(group);
+		}
+		if (important) {
+			for (const group of index.anyRegularImportant) {
+				candidates.add(group);
+			}
+		}
+		return candidates;
+	}
+
+	for (const property of targets.properties) {
+		addFromMap(index.regularNormal, property);
+		if (important) {
+			addFromMap(index.regularImportant, property);
+		}
+	}
+	for (const group of index.allRegularNormal) {
+		candidates.add(group);
+	}
+	if (important) {
+		for (const group of index.allRegularImportant) {
+			candidates.add(group);
+		}
+	}
+
+	return candidates;
+}
+
 function collectDeclarationDetails(container: DeclarationContainer): Array<DeclarationDetails> {
 	const details: Array<DeclarationDetails> = [];
 	const seenProperties = new Set<string>();
@@ -105,9 +226,17 @@ function markOverriddenCustomProperties(details: Array<DeclarationDetails>): voi
 	}
 }
 
+function cloneEmptyContainer(container: DeclarationContainer): DeclarationContainer {
+	const clone = container.clone();
+	clone.removeAll();
+	return clone;
+}
+
 function createGroupedSupportsRule(
 	group: SupportGroup,
 	container: DeclarationContainer,
+	emptyContainer: DeclarationContainer,
+	descriptorBaseCache: Map<string, Array<Declaration>>,
 	postcss: Postcss,
 ): AtRule {
 	const supportsRule = postcss.atRule({
@@ -115,8 +244,7 @@ function createGroupedSupportsRule(
 		params: group.parameters,
 		source: container.source,
 	});
-	const innerContainer = container.clone();
-	innerContainer.removeAll();
+	const innerContainer = emptyContainer.clone();
 
 	if (container.type === 'atrule' && IS_DESCRIPTOR_RULE_REGEX.test(container.name)) {
 		const groupProperties = new Set<string>();
@@ -124,15 +252,22 @@ function createGroupedSupportsRule(
 			groupProperties.add(normalizedPropertyName(declaration));
 		}
 
-		container.each((child) => {
-			if (child.type !== 'decl') {
-				return;
+		const cacheKey = Array.from(groupProperties).sort().join('\0');
+		let baseDeclarations = descriptorBaseCache.get(cacheKey);
+		if (!baseDeclarations) {
+			baseDeclarations = [];
+			for (const child of container.nodes || []) {
+				if (child.type !== 'decl' || groupProperties.has(normalizedPropertyName(child))) {
+					continue;
+				}
+				baseDeclarations.push(child);
 			}
-			if (groupProperties.has(normalizedPropertyName(child))) {
-				return;
-			}
-			innerContainer.append(child.clone());
-		});
+			descriptorBaseCache.set(cacheKey, baseDeclarations);
+		}
+
+		for (const declaration of baseDeclarations) {
+			innerContainer.append(declaration.clone());
+		}
 	}
 
 	for (const declaration of group.content) {
@@ -170,8 +305,10 @@ function applySimpleTransformation(
 		groupByDeclaration.set(detail.declaration, lastGroup);
 	}
 
-	const activeGroups: Array<SupportGroup> = [];
-	const startedGroups = new Set<SupportGroup>();
+	const groupTargetIndex = createGroupTargetIndex();
+	const isDescriptorRule = container.type === 'atrule' && IS_DESCRIPTOR_RULE_REGEX.test(container.name);
+	const maxExpandedContent = details.length * 8;
+	let expandedContent = 0;
 
 	for (const detail of details) {
 		if (detail.hoisted) {
@@ -181,22 +318,27 @@ function applySimpleTransformation(
 			}
 
 			group.content.push(detail.declaration);
+			expandedContent++;
 			addTargets(detail.important ? group.importantTargets : group.normalTargets, detail.targets);
-			if (!startedGroups.has(group)) {
-				startedGroups.add(group);
-				activeGroups.push(group);
-			}
+			registerGroupTargets(groupTargetIndex, group, detail.targets, detail.important);
 			continue;
 		}
 
-		for (const group of activeGroups) {
+		for (const group of candidateGroupsForTargets(groupTargetIndex, detail.targets, detail.important)) {
 			let overlaps = targetsOverlapSummary(detail.targets, group.normalTargets);
 			if (!overlaps && detail.important) {
 				overlaps = targetsOverlapSummary(detail.targets, group.importantTargets);
 			}
 			if (overlaps) {
+				if (!isDescriptorRule && expandedContent >= maxExpandedContent) {
+					applyNestedTransformation(container, details, postcss);
+					return;
+				}
+
 				group.content.push(detail.declaration);
+				expandedContent++;
 				addTargets(detail.important ? group.importantTargets : group.normalTargets, detail.targets);
+				registerGroupTargets(groupTargetIndex, group, detail.targets, detail.important);
 			}
 		}
 	}
@@ -207,9 +349,11 @@ function applySimpleTransformation(
 		}
 	}
 
+	const emptyContainer = cloneEmptyContainer(container);
+	const descriptorBaseCache = new Map<string, Array<Declaration>>();
 	const supportRules: Array<AtRule> = [];
 	for (const group of groups) {
-		supportRules.push(createGroupedSupportsRule(group, container, postcss));
+		supportRules.push(createGroupedSupportsRule(group, container, emptyContainer, descriptorBaseCache, postcss));
 	}
 
 	container.after(supportRules);
@@ -330,10 +474,10 @@ function applyNestedTransformation(
 	flushConditional();
 
 	const replacementNodes: Array<ChildNode> = [];
+	const emptyContainer = cloneEmptyContainer(container);
 	for (const segment of segments) {
 		if (segment.kind === 'ordinary') {
-			const clone = container.clone();
-			clone.removeAll();
+			const clone = emptyContainer.clone();
 			for (const node of segment.nodes) {
 				clone.append(node.clone());
 			}
@@ -346,8 +490,7 @@ function applyNestedTransformation(
 			params: segment.parameters,
 			source: container.source,
 		});
-		const innerContainer = container.clone();
-		innerContainer.removeAll();
+		const innerContainer = emptyContainer.clone();
 		for (const declaration of segment.declarations) {
 			innerContainer.append(declaration.clone());
 		}

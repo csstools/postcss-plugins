@@ -3,7 +3,7 @@ import valueParser from 'postcss-value-parser';
 import { IS_SUPPORTS_REGEX } from './at-rule-names';
 import { conditionsForDeclaration, normalizedPropertyName } from './declaration-conditions';
 
-const MAX_BRANCH_CONDITION_COUNT = 4;
+const MAX_BRANCH_CONDITION_COUNT = 2;
 
 type Postcss = Helpers['postcss'];
 const SUBSTITUTION_FUNCTION_NAMES = new Set(['var', 'env', 'attr', 'if', 'random', 'sibling-index', 'sibling-count']);
@@ -177,6 +177,7 @@ function transformWithHelpers(
 
 	const helperAtRule = atRule.clone();
 	const helperGroups = new Map<string, KeyframesHelperGroup>();
+	const helperNames = new Map<string, string>();
 	const keyframesHash = stringHash(atRule.toString());
 	let helperIndex = 0;
 
@@ -215,27 +216,33 @@ function transformWithHelpers(
 			}
 
 			const originalValue = helperDeclarationNode.value;
-			const helperName = `--csstools-keyframes-${keyframesHash}-${helperIndex++}`;
-			const helperDeclaration = helperDeclarationNode.clone({
-				important: false,
-				prop: helperName,
-				value: originalValue,
-			});
-			helperDeclaration.raws.value = undefined;
+			const helperKey = `${detail.conditionParameters}\n${originalValue}`;
+			let helperName = helperNames.get(helperKey);
+			if (!helperName) {
+				helperName = `--csstools-keyframes-${keyframesHash}-${helperIndex++}`;
+				helperNames.set(helperKey, helperName);
 
-			let helperGroup = helperGroups.get(detail.conditionParameters);
-			if (!helperGroup) {
-				helperGroup = {
-					rootDeclarations: [],
-					universalDeclarations: [],
-				};
-				helperGroups.set(detail.conditionParameters, helperGroup);
-			}
+				const helperDeclaration = helperDeclarationNode.clone({
+					important: false,
+					prop: helperName,
+					value: originalValue,
+				});
+				helperDeclaration.raws.value = undefined;
 
-			if (valueContainsSubstitutionFunction(originalValue)) {
-				helperGroup.universalDeclarations.push(helperDeclaration);
-			} else {
-				helperGroup.rootDeclarations.push(helperDeclaration);
+				let helperGroup = helperGroups.get(detail.conditionParameters);
+				if (!helperGroup) {
+					helperGroup = {
+						rootDeclarations: [],
+						universalDeclarations: [],
+					};
+					helperGroups.set(detail.conditionParameters, helperGroup);
+				}
+
+				if (valueContainsSubstitutionFunction(originalValue)) {
+					helperGroup.universalDeclarations.push(helperDeclaration);
+				} else {
+					helperGroup.rootDeclarations.push(helperDeclaration);
+				}
 			}
 
 			const previousExpression = effectiveValues.get(propertyName);

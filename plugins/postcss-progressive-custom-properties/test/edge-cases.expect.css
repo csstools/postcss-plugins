@@ -555,3 +555,59 @@
 	grid-gap: 2px;
 }
 }
+
+/* Keyframes with four independent conditions reuse helper custom properties for identical values. */
+@supports (color: oklab(0% 0 0%)) {
+	:root {
+		--csstools-keyframes-9s79qy-0: oklch(0.96 0.08 58);
+	}
+	:host {
+		--csstools-keyframes-9s79qy-0: oklch(0.96 0.08 58);
+	}
+}
+@supports (color: color-mix(in lch, red, blue)) {
+	:root {
+		--csstools-keyframes-9s79qy-1: color-mix(in lch, red, blue);
+	}
+	:host {
+		--csstools-keyframes-9s79qy-1: color-mix(in lch, red, blue);
+	}
+}
+@supports (color: light-dark(red, red)) {
+	:root {
+		--csstools-keyframes-9s79qy-2: light-dark(red, blue);
+	}
+	:host {
+		--csstools-keyframes-9s79qy-2: light-dark(red, blue);
+	}
+}
+@supports (color: rgb(0 0 0 / 0)) {
+	* {
+		--csstools-keyframes-9s79qy-3: rgb(87 107 149 / var(--alpha, 0.5));
+	}
+}
+@keyframes helper-deduplicated-values {
+	to {
+		--color: red;
+		--mix: red;
+		--light: red;
+		--tone: red;
+		--duplicate: red;
+	}
+}
+@supports (color: oklab(0% 0 0%)) or (color: color-mix(in lch, red, blue)) or (color: light-dark(red, red)) or (color: rgb(0 0 0 / 0)) {
+@keyframes helper-deduplicated-values {
+	to {
+		--color: red;
+		--color: var(--csstools-keyframes-9s79qy-0, red);
+		--mix: red;
+		--mix: var(--csstools-keyframes-9s79qy-1, red);
+		--light: red;
+		--light: var(--csstools-keyframes-9s79qy-2, red);
+		--tone: red;
+		--tone: var(--csstools-keyframes-9s79qy-3, red);
+		--duplicate: red;
+		--duplicate: var(--csstools-keyframes-9s79qy-0, red);
+	}
+}
+}
