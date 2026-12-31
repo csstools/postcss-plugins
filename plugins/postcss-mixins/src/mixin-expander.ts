@@ -4,8 +4,7 @@ import { isTokenIdent } from '@csstools/css-tokenizer';
 import type { PrivatePropertyTranspiler } from '@csstools/utilities-for-private-properties';
 import { createPrivatePropertyTranspiler } from '@csstools/utilities-for-private-properties';
 import type { Mixin, MixinDefinitions } from './mixin-definitions';
-import type { ProcessableApply } from './processable-apply';
-import { hasCSSWideKeywordArgument, IS_APPLY_REGEX, IS_NESTING_GROUP_RULE_REGEX, applySiteRule, processableApplyRule } from './processable-apply';
+import { IS_APPLY_REGEX, IS_NESTING_GROUP_RULE_REGEX, applySiteRule, processableApplyRule } from './processable-apply';
 import type { MixinParameter } from './processable-mixin';
 import { preludeTokens } from './utils';
 
@@ -105,7 +104,7 @@ export class MixinExpander {
 					continue;
 				}
 
-				if (!this.definitions.unsupported.has(apply.name) && !this.hasUnsupportedArguments(apply)) {
+				if (!this.definitions.unsupported.has(apply.name)) {
 					continue;
 				}
 
@@ -191,12 +190,6 @@ export class MixinExpander {
 		// The application does nothing, so the `@apply` rule is left in place.
 		if (apply.arguments.length > mixin.parameters.length) {
 			return 'ignored';
-		}
-
-		// CSS-wide keywords are resolved differently by browsers and the
-		// specification, so these applications are left in place.
-		if (this.hasUnsupportedArguments(apply)) {
-			return 'bailed';
 		}
 
 		const siteRule = applySiteRule(atRule);
@@ -341,16 +334,6 @@ export class MixinExpander {
 
 	private argumentName(atRule: AtRule): string {
 		return generateUniqueDashedIdent(ARGUMENT_NAMESPACE, hashFileBasenameAndDir(atRule.source?.input.from), `arg-${this.argumentCounter++}`);
-	}
-
-	/** Whether an application can not be transpiled because of the arguments it passes. */
-	private hasUnsupportedArguments(apply: ProcessableApply): boolean {
-		const mixin = this.definitions.mixins.get(apply.name);
-		if (!mixin || apply.arguments.length > mixin.parameters.length) {
-			return false;
-		}
-
-		return hasCSSWideKeywordArgument(apply);
 	}
 
 	/** Binds each parameter to its captured argument value, or to its default in the mixin's frame. */

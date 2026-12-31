@@ -9,7 +9,7 @@
 	},
 	"devDependencies": {
 		"postcss-preset-env": "file:../../../plugin-packs/postcss-preset-env",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	},
 	"volta": {
 		"extends": "../../package.json"

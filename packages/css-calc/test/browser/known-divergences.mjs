@@ -23,44 +23,14 @@
  */
 export const knownBrowserDivergences = [
 	{
-		expression: 'pow(NaN, 0)',
+		expression: 'log(1, NaN)',
 		result: 'calc(NaN)',
-		reason: 'https://drafts.csswg.org/css-values-4/#exponent-infinities specifies pow(NaN, 0) is NaN. The browser returns 1.',
-	},
-	{
-		expression: 'pow(1, NaN)',
-		result: 'calc(NaN)',
-		reason: 'https://drafts.csswg.org/css-values-4/#exponent-infinities specifies pow(1, NaN) is NaN. The browser returns 1.',
+		reason: 'https://drafts.csswg.org/css-values-4/#exponent-infinities specifies NaN is infectious in every math function, so log(1, NaN) is NaN. The browser returns 0.',
 	},
 	{
 		expression: 'calc(rem(atan2(3753, log(122.014081, 0)), 3362.706759rad))',
 		result: 'calc(NaN * 1deg)',
 		reason: 'NaN is infectious, so the second argument of rem() is NaN. The browser rounds `log(122.014081, 0)` and returns a finite angle instead.',
-	},
-	{
-		expression: 'pow(1, infinity)',
-		result: 'calc(NaN)',
-		reason: 'https://drafts.csswg.org/css-values-4/#exponent-infinities specifies pow(1, infinity) is NaN. The browser returns 1 (matching JS Math.pow instead of CSS).',
-	},
-	{
-		expression: 'pow(-1, infinity)',
-		result: 'calc(NaN)',
-		reason: 'https://drafts.csswg.org/css-values-4/#exponent-infinities specifies pow(-1, infinity) is NaN. The browser returns 1 (matching JS Math.pow instead of CSS).',
-	},
-	{
-		expression: 'round(NaN, infinity)',
-		result: 'calc(NaN)',
-		reason: 'NaN is infectious in every math function, so round(NaN, infinity) is NaN. The browser treats the NaN argument as 0 and returns 0.',
-	},
-	{
-		expression: 'calc(clamp(pi, round(to-zero, (-100 - -infinity), (NaN - 5)), min((8308 * -2452), e)))',
-		result: 'calc(NaN)',
-		reason: '`NaN - 5` is NaN, so `round(to-zero, -infinity, NaN)` is NaN and clamp() is NaN. The browser computes `round(to-zero, -infinity, NaN)` as 0 instead and returns `3.14159` (pi).',
-	},
-	{
-		expression: 'calc(exp( round(to-zero, mod(NaN, infinity), pow(1499.588709, 2003.261459)) ))',
-		result: 'calc(NaN)',
-		reason: '`mod(NaN, infinity)` is NaN, so `round(to-zero, NaN, ...)` is NaN and `exp(NaN)` is NaN. The browser computes `round(to-zero, NaN, ...)` as 0 instead and returns `1`.',
 	},
 ];
 

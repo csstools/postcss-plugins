@@ -119,11 +119,10 @@
 					`,
 				},
 				{
-					title: 'CSS-wide keyword arguments are left unchanged (inherit)',
+					title: 'CSS-wide keyword arguments resolve in the argument phase (inherit)',
 					target: '.inherit-argument',
 					property: 'color',
-					expected: 'rgb(0, 0, 255)',
-					nativeOnly: true,
+					expected: 'rgb(255, 0, 0)',
 					style: `
 						body { color: rgb(0, 0, 255); }
 						@mixin --inherit-argument(--color) {
@@ -136,11 +135,10 @@
 					`,
 				},
 				{
-					title: 'CSS-wide keyword arguments are left unchanged (initial)',
+					title: 'CSS-wide keyword arguments resolve in the argument phase (initial)',
 					target: '.initial-argument',
 					property: 'color',
-					expected: 'rgb(0, 0, 0)',
-					nativeOnly: true,
+					expected: 'rgb(255, 0, 0)',
 					style: `
 						body { color: rgb(0, 0, 255); }
 						@mixin --initial-argument(--color) {
@@ -153,11 +151,10 @@
 					`,
 				},
 				{
-					title: 'CSS-wide keyword arguments are left unchanged (unset)',
+					title: 'CSS-wide keyword arguments resolve in the argument phase (unset)',
 					target: '.unset-argument',
 					property: 'color',
-					expected: 'rgb(0, 0, 255)',
-					nativeOnly: true,
+					expected: 'rgb(255, 0, 0)',
 					style: `
 						body { color: rgb(0, 0, 255); }
 						@mixin --unset-argument(--color) {
@@ -170,11 +167,10 @@
 					`,
 				},
 				{
-					title: 'CSS-wide keyword arguments are left unchanged (revert)',
+					title: 'CSS-wide keyword arguments resolve in the argument phase (revert)',
 					target: '.revert-argument',
 					property: 'color',
-					expected: 'rgb(0, 0, 255)',
-					nativeOnly: true,
+					expected: 'rgb(255, 0, 0)',
 					style: `
 						body { color: rgb(0, 0, 255); }
 						@mixin --revert-argument(--color) {
@@ -187,11 +183,10 @@
 					`,
 				},
 				{
-					title: 'CSS-wide keyword arguments are left unchanged (revert-layer)',
+					title: 'CSS-wide keyword arguments resolve in the argument phase (revert-layer)',
 					target: '.revert-layer-argument',
 					property: 'color',
-					expected: 'rgb(0, 0, 255)',
-					nativeOnly: true,
+					expected: 'rgb(255, 0, 0)',
 					style: `
 						body { color: rgb(0, 0, 255); }
 						@mixin --revert-layer-argument(--color) {
@@ -223,12 +218,6 @@
 			})();
 
 			for (let testCase of testCases) {
-				// The plugin leaves CSS-wide keyword arguments to the browser, so these
-				// only have a result where the browser implements mixins.
-				if (testCase['nativeOnly'] && !nativeSupport) {
-					continue;
-				}
-
 				for (const transform of nativeSupport ? ['true', 'false'] : ['true']) {
 					const styleElement = document.createElement('style');
 
