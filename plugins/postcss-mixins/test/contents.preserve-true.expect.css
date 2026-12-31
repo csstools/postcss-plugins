@@ -277,7 +277,9 @@
 }
 
 .contents-inherit-keyword {
-		@apply --inherit-keyword-in-contents(inherit);
+		--_csstools-mix-1i0jh25-arg-5: inherit;
+		--_csstools-m-1i0jh25-7--color: var(--_csstools-mix-1i0jh25-arg-5);
+	color: var(--_csstools-m-1i0jh25-7--color, red);
 	@apply --contents-unsupported {
 		@apply --inherit-keyword-in-contents(inherit);
 	}
