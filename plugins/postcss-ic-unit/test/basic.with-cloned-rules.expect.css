@@ -61,10 +61,9 @@ to-clone {
 
 @function --b() {
 	--a: 2em;
-
-	result: var(--a);
-
 	@supports (font-size: 1ic) {
 	--a: 2ic;
 	}
+
+	result: var(--a);
 }

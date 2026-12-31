@@ -212,12 +212,11 @@ to-clone {
 
 @function --b() {
 	--a: rgba(255, 0, 0, var(--alpha-50));
-
-	result: var(--a);
-
 	@supports (color: rgb(0 0 0 / 0)) {
 	--a: rgb(255 0 0 / var(--alpha-50));
 	}
+
+	result: var(--a);
 }
 
 .out-of-range-modern {

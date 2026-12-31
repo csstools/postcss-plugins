@@ -276,3 +276,27 @@
 	symbols: "a";
 	symbols: image(var(--symbol));
 }
+
+/* @function result order relative to nested conditional rules. */
+@function --media-result-order(--alpha) {
+	result: rgb(0, 0, 255 / var(--alpha));
+	result: color(display-p3 1 0 0 / var(--alpha));
+	@media (min-width: 1px) {
+		result: rgb(0, 128, 0);
+	}
+}
+
+/* Legacy grid gap aliases participate in shorthand reset relations. */
+.legacy-grid-row-gap-reset {
+	--offset: 0px;
+	grid-row-gap: 1px;
+	grid-row-gap: calc(1vi + var(--offset));
+	grid-gap: 2px;
+}
+
+.legacy-grid-column-gap-reset {
+	--offset: 0px;
+	grid-column-gap: 1px;
+	grid-column-gap: calc(1vi + var(--offset));
+	grid-gap: 2px;
+}

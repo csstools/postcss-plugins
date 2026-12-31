@@ -164,10 +164,9 @@
 @function --b() {
 	--csstools-light-dark-toggle--15: var(--csstools-color-scheme--light) blue;
 	--a: var(--csstools-light-dark-toggle--15, green);
-
-	result: var(--a);
-
 	@supports (color: light-dark(red, red)) {
 	--a: light-dark(green, blue);
 	}
+
+	result: var(--a);
 }

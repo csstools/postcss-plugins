@@ -115,15 +115,6 @@ function createGroupedSupportsRule(
 		params: group.parameters,
 		source: container.source,
 	});
-	const isFunctionRule = container.type === 'atrule' && IS_FUNCTION_REGEX.test(container.name);
-
-	if (isFunctionRule) {
-		for (const declaration of group.content) {
-			supportsRule.append(declaration.clone());
-		}
-		return supportsRule;
-	}
-
 	const innerContainer = container.clone();
 	innerContainer.removeAll();
 
@@ -221,10 +212,61 @@ function applySimpleTransformation(
 		supportRules.push(createGroupedSupportsRule(group, container, postcss));
 	}
 
-	if (container.type === 'atrule' && IS_FUNCTION_REGEX.test(container.name)) {
-		container.append(supportRules);
-	} else {
-		container.after(supportRules);
+	container.after(supportRules);
+}
+
+function applyFunctionTransformation(
+	container: AtRule,
+	details: Array<DeclarationDetails>,
+	postcss: Postcss,
+): void {
+	const hoistedByDeclaration = new Map<Declaration, DeclarationDetails>();
+	for (const detail of details) {
+		if (detail.hoisted) {
+			hoistedByDeclaration.set(detail.declaration, detail);
+		}
+	}
+
+	const children = [...(container.nodes || [])];
+	let index = 0;
+	while (index < children.length) {
+		const child = children[index];
+		if (child.type !== 'decl') {
+			index++;
+			continue;
+		}
+
+		const detail = hoistedByDeclaration.get(child);
+		if (!detail) {
+			index++;
+			continue;
+		}
+
+		const supportsRule = postcss.atRule({
+			name: 'supports',
+			params: detail.conditionParameters,
+			source: child.source,
+		});
+		child.before(supportsRule);
+
+		let runIndex = index;
+		while (runIndex < children.length) {
+			const runChild = children[runIndex];
+			if (runChild.type !== 'decl') {
+				break;
+			}
+
+			const runDetail = hoistedByDeclaration.get(runChild);
+			if (!runDetail || runDetail.conditionParameters !== detail.conditionParameters) {
+				break;
+			}
+
+			supportsRule.append(runChild.clone());
+			runChild.remove();
+			runIndex++;
+		}
+
+		index = runIndex;
 	}
 }
 
@@ -322,6 +364,11 @@ export function transformDeclarationBlock(container: DeclarationContainer, postc
 	markOverriddenCustomProperties(details);
 
 	if (!details.some((detail) => detail.hoisted)) {
+		return;
+	}
+
+	if (container.type === 'atrule' && IS_FUNCTION_REGEX.test(container.name)) {
+		applyFunctionTransformation(container, details, postcss);
 		return;
 	}
 

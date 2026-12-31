@@ -54,6 +54,15 @@ for (const property of listedProperties) {
 	}
 }
 
+for (const [alias, target] of [
+	['grid-row-gap', 'row-gap'],
+	['grid-column-gap', 'column-gap'],
+]) {
+	const list = shorthands.get(alias) ?? new Set();
+	list.add(target);
+	shorthands.set(alias, list);
+}
+
 function flatten(x) {
 	let didFlatten = false;
 

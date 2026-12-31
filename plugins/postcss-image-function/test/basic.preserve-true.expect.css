@@ -69,10 +69,9 @@
 
 @function --b() {
 	--a: linear-gradient(red,red);
-
-	result: var(--a);
-
 	@supports (background-image: image(red)) {
 	--a: image(red);
 	}
+
+	result: var(--a);
 }

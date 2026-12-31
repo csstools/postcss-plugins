@@ -60,10 +60,9 @@
 
 @function --b() {
 	--a: rgb(164, 153, 0);
-
-	result: var(--a);
-
 	@supports (color: color(display-p3 0 0 0%)) {
 	--a: color(display-p3 0.64336 0.60238 0);
 	}
+
+	result: var(--a);
 }

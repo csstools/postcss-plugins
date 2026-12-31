@@ -743,12 +743,11 @@
 
 @function --b() {
 	--a: rgb(26, 26, 26);
-
-	result: var(--a);
-
 	@supports (color: color(display-p3 0 0 0%)) {
 	--a: color(display-p3 0.1 0.1 0.1);
 	}
+
+	result: var(--a);
 }
 
 :root {
