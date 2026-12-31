@@ -6077,7 +6077,53 @@
 		"syntax-a": "<spacing-trim> | auto",
 		"syntax-m": "<spacing-trim> | auto",
 		"tests": {
-			"passing": [],
+			"passing": [
+				{
+					"value": "normal"
+				},
+				{
+					"value": "auto"
+				},
+				{
+					"value": "trim-start"
+				},
+				{
+					"value": "space-start"
+				},
+				{
+					"value": "space-first"
+				},
+				{
+					"value": "trim-adjacent"
+				},
+				{
+					"value": "space-adjacent"
+				},
+				{
+					"value": "trim-end"
+				},
+				{
+					"value": "space-end"
+				},
+				{
+					"value": "allow-end"
+				},
+				{
+					"value": "trim-both"
+				},
+				{
+					"value": "space-all"
+				},
+				{
+					"value": "trim-all"
+				},
+				{
+					"value": "trim-start trim-end"
+				},
+				{
+					"value": "space-first space-adjacent allow-end"
+				}
+			],
 			"failing": []
 		}
 	},
