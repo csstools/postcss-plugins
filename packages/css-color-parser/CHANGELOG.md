@@ -1,6 +1,8 @@
 # Changes to CSS Color Parser
 
-### Unreleased (patch)
+### 4.2.9
+
+_January 1, 2027_
 
 - Fix `rgb()` to clamp out-of-range channels at parse time
 - Keep out-of-range channels for relative `rgb()` colors
