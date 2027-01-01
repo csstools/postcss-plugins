@@ -1,6 +1,8 @@
 # Changes to PostCSS Media MinMax
 
-### Unreleased (patch)
+### 3.0.10
+
+_January 1, 2027_
 
 - Do not convert a unit-less zero resolution to a valid resolution
 - Do not convert unit-less math results to dimensions
