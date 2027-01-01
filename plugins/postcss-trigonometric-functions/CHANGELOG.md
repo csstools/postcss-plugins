@@ -1,6 +1,8 @@
 # Changes to PostCSS Trigonometric Functions
 
-### Unreleased (patch)
+### 5.0.11
+
+_January 1, 2027_
 
 - Do not fold `atan2()` when an argument is a relative length that can resolve to zero
 - Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
