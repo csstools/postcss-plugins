@@ -1,6 +1,8 @@
 # Changes to CSS Has Pseudo
 
-### Unreleased (patch)
+### 8.0.3
+
+_January 1, 2027_
 
 - Fix infinite loop when `:has()` follows a pseudo-element
 
