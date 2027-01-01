@@ -1,6 +1,8 @@
 # Changes to PostCSS Place Properties
 
-### Unreleased (patch)
+### 11.0.2
+
+_January 1, 2027_
 
 - Fix splitting multi-token alignment values
 
