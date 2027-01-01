@@ -1,6 +1,8 @@
 # Changes to PostCSS Custom Functions
 
-### Unreleased (patch)
+### 1.1.1
+
+_January 1, 2027_
 
 - Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
 
