@@ -72,6 +72,8 @@ assert.deepEqual(calculate('::before'), { a: 0, b: 0, c: 1 }, '::before');
 assert.deepEqual(calculate('::BEFORE'), { a: 0, b: 0, c: 1 }, '::BEFORE');
 assert.deepEqual(calculate('::first-line'), { a: 0, b: 0, c: 1 }, '::first-line');
 assert.deepEqual(calculate('::first-letter'), { a: 0, b: 0, c: 1 }, '::first-letter');
+assert.deepEqual(calculate('::part(my-ident)'), { a: 0, b: 0, c: 1 }, '::part(my-ident)');
+assert.deepEqual(calculate('::part(first-ident second-ident)'), { a: 0, b: 0, c: 1 }, '::part(first-ident second-ident)');
 
 // Pseudo-Element improperly used as Pseudo-Class Selector = (0,0,1)// @ref https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements#index
 assert.deepEqual(calculate(':before'), { a: 0, b: 0, c: 1 }, ':before');
@@ -124,6 +126,7 @@ assert.deepEqual(calculate(':host-context(#foo.bar invalid)'), { a: 1, b: 2, c: 
 assert.deepEqual(calculate('::slotted'), { a: 0, b: 0, c: 1 }, '::slotted');
 assert.deepEqual(calculate('::slotted()'), { a: 0, b: 0, c: 1 }, '::slotted()');
 assert.deepEqual(calculate('::slotted(div#foo)'), { a: 1, b: 0, c: 2 }, '::slotted(div#foo)');
+assert.deepEqual(calculate('::SLOTTED(div#foo)'), { a: 1, b: 0, c: 2 }, '::SLOTTED(div#foo)');
 assert.deepEqual(calculate('::slotted(#foo.bar)'), { a: 1, b: 1, c: 1 }, '::slotted(#foo.bar)');
 
 // We do not follow bramus/specificity.
@@ -135,6 +138,10 @@ assert.deepEqual(calculate('::slotted(#foo.bar invalid)'), { a: 1, b: 1, c: 2 },
 assert.deepEqual(calculate('::highlight(my-ident)'), { a: 0, b: 0, c: 1 }, '::highlight(my-ident)');
 assert.deepEqual(calculate('::highlight(*)'), { a: 0, b: 0, c: 0 }, '::highlight(*)');
 assert.deepEqual(calculate('::highlight()'), { a: 0, b: 0, c: 0 }, '::highlight()');
+assert.deepEqual(calculate('::HIGHLIGHT(*)'), { a: 0, b: 0, c: 0 }, '::HIGHLIGHT(*)');
+assert.deepEqual(calculate('::highlight( * )'), { a: 0, b: 0, c: 0 }, '::highlight( * )');
+assert.deepEqual(calculate('::highlight(/* all */ *)'), { a: 0, b: 0, c: 0 }, '::highlight(/* all */ *)');
+assert.deepEqual(calculate('::highlight(/* * */ my-ident)'), { a: 0, b: 0, c: 1 }, '::highlight(/* * */ my-ident)');
 
 // We do not follow bramus/specificity.
 // We are more forgiving than the specification and treat `::highlight` without an argument as a pseudo-element.

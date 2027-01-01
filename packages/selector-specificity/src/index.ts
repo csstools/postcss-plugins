@@ -140,6 +140,7 @@ export function selectorSpecificity(node: Node, options?: CalculationOptions): S
 				};
 
 			case '::view-transition-group':
+			case '::view-transition-group-children':
 			case '::view-transition-image-pair':
 			case '::view-transition-old':
 			case '::view-transition-new':
@@ -163,6 +164,13 @@ export function selectorSpecificity(node: Node, options?: CalculationOptions): S
 					b: 0,
 					c: 1,
 				};
+
+			case '::nth-fragment':
+				// https://drafts.csswg.org/css-overflow-5/#fragment-pseudo-element
+
+				b += 1;
+
+				break;
 
 			default:
 				c += 1;

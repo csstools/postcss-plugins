@@ -117,11 +117,18 @@ assert.deepEqual(calculate('::view-transition'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-group(foo)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-group()'), { a: 0, b: 0, c: 0 });
 assert.deepEqual(calculate('::view-transition-group(*)'), { a: 0, b: 0, c: 0 });
+assert.deepEqual(calculate('::view-transition-group( * )'), { a: 0, b: 0, c: 0 });
+assert.deepEqual(calculate('::view-transition-group(* /* all */)'), { a: 0, b: 0, c: 0 });
 assert.deepEqual(calculate('::view-transition-group(*.foo)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-group(foo.foo)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-group(.foo.fooz)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-group(foo.foo.fooz)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-group(*.foo.fooz)'), { a: 0, b: 0, c: 1 });
+assert.deepEqual(calculate('::view-transition-group-children(test)'), { a: 0, b: 0, c: 1 });
+assert.deepEqual(calculate('::view-transition-group-children()'), { a: 0, b: 0, c: 0 });
+assert.deepEqual(calculate('::view-transition-group-children(*)'), { a: 0, b: 0, c: 0 });
+assert.deepEqual(calculate('::view-transition-group-children( * )'), { a: 0, b: 0, c: 0 });
+assert.deepEqual(calculate('::view-transition-group-children(* /* all */)'), { a: 0, b: 0, c: 0 });
 assert.deepEqual(calculate('::view-transition-image-pair(foo)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-image-pair(*)'), { a: 0, b: 0, c: 0 });
 assert.deepEqual(calculate('::view-transition-image-pair(*.foo)'), { a: 0, b: 0, c: 1 });
@@ -145,6 +152,7 @@ assert.deepEqual(calculate('::view-transition-new(foo.foo)'), { a: 0, b: 0, c: 1
 assert.deepEqual(calculate('::view-transition-new(.foo.fooz)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-new(foo.foo.fooz)'), { a: 0, b: 0, c: 1 });
 assert.deepEqual(calculate('::view-transition-new(*.foo.fooz)'), { a: 0, b: 0, c: 1 });
+assert.deepEqual(calculate('::VIEW-TRANSITION-NEW(*)'), { a: 0, b: 0, c: 0 });
 
 assert.deepEqual(calculate(':active-view-transition'), { a: 0, b: 1, c: 0 });
 assert.deepEqual(calculate(':active-view-transition-type(foo)'), { a: 0, b: 1, c: 0 });
@@ -178,3 +186,21 @@ assert.deepEqual(calculate(':state()'), { a: 0, b: 1, c: 0 });
 assert.deepEqual(calculate(':state(foo)'), { a: 0, b: 1, c: 0 });
 assert.deepEqual(calculate(':state(foo bar)'), { a: 0, b: 1, c: 0 });
 assert.deepEqual(calculate(':state(foo, bar)'), { a: 0, b: 1, c: 0 });
+
+assert.deepEqual(calculate(':has-slotted'), { a: 0, b: 1, c: 0 });
+assert.deepEqual(calculate(':heading'), { a: 0, b: 1, c: 0 });
+assert.deepEqual(calculate(':heading()'), { a: 0, b: 1, c: 0 });
+assert.deepEqual(calculate(':heading(1)'), { a: 0, b: 1, c: 0 });
+assert.deepEqual(calculate(':heading(1, 2)'), { a: 0, b: 1, c: 0 });
+
+assert.deepEqual(calculate('::nth-fragment(1)'), { a: 0, b: 1, c: 0 });
+assert.deepEqual(calculate('.foo::nth-fragment(2n + 1)'), { a: 0, b: 2, c: 0 });
+
+assert.deepEqual(calculate('&'), { a: 0, b: 0, c: 0 });
+assert.deepEqual(calculate(':scope'), { a: 0, b: 1, c: 0 });
+
+assert.deepEqual(calculate(':is(em, #foo)'), { a: 1, b: 0, c: 0 });
+assert.deepEqual(calculate('.qux:where(em, #foo#bar#baz)'), { a: 0, b: 1, c: 0 });
+assert.deepEqual(calculate(':nth-child(even of li, .item)'), { a: 0, b: 2, c: 0 });
+assert.deepEqual(calculate(':not(em, strong#foo)'), { a: 1, b: 0, c: 1 });
+assert.deepEqual(calculate(':has(> .foo)'), { a: 0, b: 1, c: 0 });
