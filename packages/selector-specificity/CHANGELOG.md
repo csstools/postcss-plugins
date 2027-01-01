@@ -1,6 +1,8 @@
 # Changes to Selector Specificity
 
-### Unreleased (patch)
+### 6.0.2
+
+_January 1, 2027_
 
 - Add support for `::view-transition-group-children()`
 - Add support for `::nth-fragment()` specificity
