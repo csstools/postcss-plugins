@@ -3,6 +3,7 @@
 ### Unreleased (patch)
 
 - Fix `negateQuery()` for negated media queries with a media type and condition
+- Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
 
 ### 5.0.3
 

@@ -5,6 +5,7 @@
 - Do not convert a unit-less zero resolution to a valid resolution
 - Do not convert unit-less math results to dimensions
 - Use canonical units for zero dimension values
+- Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
 
 ### 3.0.9
 

@@ -4,6 +4,7 @@
 
 - Fix `rgb()` to clamp out-of-range channels at parse time
 - Keep out-of-range channels for relative `rgb()` colors
+- Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
 
 ### 4.2.8
 

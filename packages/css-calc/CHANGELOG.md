@@ -3,6 +3,7 @@
 ### Unreleased (patch)
 
 - Do not solve `sign()` or `atan2()` when an argument is a relative length that can resolve to zero
+- Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
 
 ### 3.4.4
 

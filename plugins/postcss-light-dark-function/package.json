@@ -41,9 +41,9 @@
 		"dist"
 	],
 	"dependencies": {
-		"@csstools/css-parser-algorithms": "^4.0.3",
+		"@csstools/css-parser-algorithms": "^4.0.4",
 		"@csstools/css-tokenizer": "^4.0.3",
-		"@csstools/postcss-progressive-custom-properties": "^5.1.5",
+		"@csstools/postcss-progressive-custom-properties": "^5.1.6",
 		"@csstools/utilities": "^3.0.0"
 	},
 	"peerDependencies": {

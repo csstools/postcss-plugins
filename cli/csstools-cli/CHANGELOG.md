@@ -1,5 +1,10 @@
 # Changes to CSSTools CLI
 
+### Unreleased (patch)
+
+- Updated [`css-has-pseudo`](https://github.com/csstools/postcss-plugins/tree/main/plugins/css-has-pseudo) to [`8.0.3`](https://github.com/csstools/postcss-plugins/tree/main/plugins/css-has-pseudo/CHANGELOG.md#803) (patch)
+- Updated [`postcss-place`](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-place) to [`11.0.2`](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-place/CHANGELOG.md#1102) (patch)
+
 ### 5.0.19
 
 _November 17, 2026_

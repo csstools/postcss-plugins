@@ -3,6 +3,7 @@
 ### Unreleased (patch)
 
 - Fix negated custom media queries that include a media type
+- Updated [`@csstools/css-parser-algorithms`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms) to [`4.0.4`](https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms/CHANGELOG.md#404) (patch)
 
 ### 12.0.4
 
