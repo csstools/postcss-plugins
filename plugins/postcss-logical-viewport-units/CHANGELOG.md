@@ -1,6 +1,8 @@
 # Changes to PostCSS Logical Viewport Units
 
-### Unreleased (patch)
+### 4.0.6
+
+_January 1, 2027_
 
 - Updated [`@csstools/postcss-progressive-custom-properties`](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-progressive-custom-properties) to [`5.1.6`](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-progressive-custom-properties/CHANGELOG.md#516) (patch)
 
